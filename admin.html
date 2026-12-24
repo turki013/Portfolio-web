@@ -305,14 +305,23 @@
                         <!-- Image Upload -->
                         <div>
                             <label class="block text-slate-400 mb-2 text-sm">صورة المشروع (اختياري)</label>
-                            <div class="image-preview rounded-xl p-8 text-center cursor-pointer" id="image-drop-zone">
+                            <div class="image-preview rounded-xl p-6 text-center cursor-pointer" id="image-drop-zone">
                                 <input type="file" id="project-image" accept="image/*" class="hidden">
                                 <div id="image-placeholder">
                                     <i class="fa-solid fa-cloud-arrow-up text-4xl text-slate-500 mb-3"></i>
                                     <p class="text-slate-400 text-sm">اضغط أو اسحب صورة هنا</p>
+                                    <p class="text-slate-500 text-xs mt-1">يتم ضغط الصورة تلقائياً</p>
                                 </div>
-                                <img id="image-preview-img" src="" alt="" class="hidden max-h-40 mx-auto rounded-lg">
+                                <div id="image-preview-wrapper" class="hidden relative inline-block">
+                                    <img id="image-preview-img" src="" alt="معاينة الصورة" class="max-h-40 mx-auto rounded-lg border border-white/10">
+                                    <button type="button" id="clear-add-image" class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-lg" title="إزالة الصورة">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
                             </div>
+                            <input type="url" id="project-image-url"
+                                class="input-field w-full mt-3 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                                placeholder="أو الصق رابط صورة مباشر (https://...)">
                         </div>
 
                         <!-- Icon Selection -->
@@ -361,6 +370,7 @@
                                     <span id="preview-category-badge" class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Data Science</span>
                                 </div>
                             </div>
+                            <img id="preview-image" src="" alt="" class="hidden w-full h-36 object-cover rounded-lg mb-4">
                             <h3 id="preview-title" class="text-xl font-bold mb-2">عنوان المشروع</h3>
                             <p id="preview-description" class="text-slate-400 text-sm mb-4 h-16 overflow-hidden">
                                 وصف المشروع سيظهر هنا...
@@ -500,10 +510,18 @@
                             <input type="file" id="edit-project-image" accept="image/*" class="hidden">
                             <div id="edit-image-placeholder">
                                 <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-500 mb-2"></i>
-                                <p class="text-slate-400 text-sm">اضغط لاختيار صورة جديدة</p>
+                                <p class="text-slate-400 text-sm">اضغط أو اسحب صورة جديدة هنا</p>
                             </div>
-                            <img id="edit-image-preview-img" src="" alt="" class="hidden max-h-32 mx-auto rounded-lg">
+                            <div id="edit-image-preview-wrapper" class="hidden relative inline-block">
+                                <img id="edit-image-preview-img" src="" alt="معاينة الصورة الجديدة" class="max-h-32 mx-auto rounded-lg border border-white/10">
+                                <button type="button" id="clear-edit-image" class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-lg" title="إلغاء الصورة الجديدة">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
                         </div>
+                        <input type="url" id="edit-project-image-url"
+                            class="input-field w-full mt-3 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                            placeholder="أو الصق رابط صورة مباشر (https://...)">
                     </div>
 
                     <!-- Action Buttons -->
@@ -561,7 +579,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, push, onValue, serverTimestamp, remove, update, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
         // Firebase Configuration
         const firebaseConfig = {
@@ -579,7 +596,6 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
-        const storage = getStorage(app);
 
         // DOM Elements
         const loginSection = document.getElementById('login-section');
@@ -722,11 +738,50 @@
         }
 
         // ========================================
+        // Image Compression Helper (Client-Side -> Base64)
+        // ========================================
+        function compressImageToDataUrl(file, maxWidth = 800, maxHeight = 600, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('يرجى اختيار ملف صورة صالح'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('فشل قراءة ملف الصورة'));
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('تعذر تحميل الصورة'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxWidth || height > maxHeight) {
+                            const ratio = Math.min(maxWidth / width, maxHeight / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        if (dataUrl.length > 400 * 1024) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ========================================
         // Project Management
         // ========================================
         
         let selectedCategory = '';
-        let selectedImage = null;
+        let selectedImageDataUrl = '';
 
         // Category Selection
         const categoryOptions = document.querySelectorAll('.category-option');
@@ -744,9 +799,24 @@
         const imageDropZone = document.getElementById('image-drop-zone');
         const imageInput = document.getElementById('project-image');
         const imagePlaceholder = document.getElementById('image-placeholder');
+        const imagePreviewWrapper = document.getElementById('image-preview-wrapper');
         const imagePreviewImg = document.getElementById('image-preview-img');
+        const clearAddImageBtn = document.getElementById('clear-add-image');
+        const projectImageUrlInput = document.getElementById('project-image-url');
 
-        imageDropZone.addEventListener('click', () => imageInput.click());
+        function clearAddImageSelection() {
+            selectedImageDataUrl = '';
+            imageInput.value = '';
+            imagePreviewImg.src = '';
+            imagePreviewWrapper.classList.add('hidden');
+            imagePlaceholder.classList.remove('hidden');
+            updatePreview();
+        }
+
+        imageDropZone.addEventListener('click', (e) => {
+            if (e.target.closest('#clear-add-image')) return;
+            imageInput.click();
+        });
 
         imageDropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -772,16 +842,38 @@
             }
         });
 
-        function handleImageFile(file) {
-            if (!file.type.startsWith('image/')) return;
-            selectedImage = file;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                imagePreviewImg.src = e.target.result;
-                imagePreviewImg.classList.remove('hidden');
+        clearAddImageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearAddImageSelection();
+        });
+
+        projectImageUrlInput.addEventListener('input', () => {
+            if (projectImageUrlInput.value.trim()) {
+                selectedImageDataUrl = '';
+                imageInput.value = '';
+                imagePreviewImg.src = '';
+                imagePreviewWrapper.classList.add('hidden');
+                imagePlaceholder.classList.remove('hidden');
+            }
+            updatePreview();
+        });
+
+        async function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showWarningToast('يرجى اختيار ملف صورة صالح');
+                return;
+            }
+            try {
+                selectedImageDataUrl = await compressImageToDataUrl(file);
+                projectImageUrlInput.value = '';
+                imagePreviewImg.src = selectedImageDataUrl;
+                imagePreviewWrapper.classList.remove('hidden');
                 imagePlaceholder.classList.add('hidden');
-            };
-            reader.readAsDataURL(file);
+                updatePreview();
+            } catch (err) {
+                console.error('Image processing error:', err);
+                showErrorToast(err.message || 'تعذر معالجة الصورة');
+            }
         }
 
         // Live Preview
@@ -790,6 +882,7 @@
         const previewTags = document.getElementById('preview-tags');
         const previewIcon = document.getElementById('preview-icon');
         const previewCategoryBadge = document.getElementById('preview-category-badge');
+        const previewImage = document.getElementById('preview-image');
 
         document.getElementById('project-title').addEventListener('input', updatePreview);
         document.getElementById('project-description').addEventListener('input', updatePreview);
@@ -805,6 +898,16 @@
             previewTitle.textContent = title;
             previewDescription.textContent = description;
             previewIcon.className = icon + ' text-2xl';
+
+            // Update preview image
+            const imageSrc = selectedImageDataUrl || projectImageUrlInput.value.trim();
+            if (imageSrc) {
+                previewImage.src = imageSrc;
+                previewImage.classList.remove('hidden');
+            } else {
+                previewImage.src = '';
+                previewImage.classList.add('hidden');
+            }
 
             // Update tags
             previewTags.innerHTML = '';
@@ -848,14 +951,7 @@
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري الإضافة...';
 
             try {
-                let imageUrl = '';
-                
-                // Upload image if selected
-                if (selectedImage) {
-                    const imageRef = storageRef(storage, `projects/${Date.now()}_${selectedImage.name}`);
-                    await uploadBytes(imageRef, selectedImage);
-                    imageUrl = await getDownloadURL(imageRef);
-                }
+                const imageUrl = selectedImageDataUrl || projectImageUrlInput.value.trim() || '';
 
                 // Add project to database
                 const projectsRef = ref(db, 'projects');
@@ -874,10 +970,8 @@
                 // Reset form
                 addProjectForm.reset();
                 selectedCategory = '';
-                selectedImage = null;
                 categoryOptions.forEach(o => o.classList.remove('selected'));
-                imagePreviewImg.classList.add('hidden');
-                imagePlaceholder.classList.remove('hidden');
+                clearAddImageSelection();
                 updatePreview();
 
                 // Show success
@@ -922,13 +1016,15 @@
                         'web': 'bg-cyan-500/20 text-cyan-400'
                     };
 
+                    const thumbHtml = project.image
+                        ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'" class="w-10 h-10 rounded-lg object-cover border border-white/10">`
+                        : `<div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center"><i class="${project.icon} text-white"></i></div>`;
+
                     const div = document.createElement('div');
                     div.className = 'flex items-center justify-between p-4 bg-slate-800/50 rounded-xl border border-white/5 hover:border-white/10 transition-all';
                     div.innerHTML = `
                         <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center">
-                                <i class="${project.icon} text-white"></i>
-                            </div>
+                            ${thumbHtml}
                             <div>
                                 <h4 class="font-bold">${project.title}</h4>
                                 <span class="text-xs ${categoryColors[project.category] || 'bg-slate-500/20 text-slate-400'} px-2 py-0.5 rounded-full">${project.category}</span>
@@ -1007,7 +1103,7 @@
         const cancelEditBtn = document.getElementById('cancel-edit-btn');
         const editProjectForm = document.getElementById('edit-project-form');
         let editSelectedCategory = '';
-        let editSelectedImage = null;
+        let editSelectedImageDataUrl = '';
         let removeCurrentImageFlag = false;
 
         // Edit Category Selection
@@ -1025,22 +1121,74 @@
         const editImageDropZone = document.getElementById('edit-image-drop-zone');
         const editImageInput = document.getElementById('edit-project-image');
         const editImagePlaceholder = document.getElementById('edit-image-placeholder');
+        const editImagePreviewWrapper = document.getElementById('edit-image-preview-wrapper');
         const editImagePreviewImg = document.getElementById('edit-image-preview-img');
+        const clearEditImageBtn = document.getElementById('clear-edit-image');
+        const editImageUrlInput = document.getElementById('edit-project-image-url');
 
-        editImageDropZone.addEventListener('click', () => editImageInput.click());
+        function clearEditNewImageSelection() {
+            editSelectedImageDataUrl = '';
+            editImageInput.value = '';
+            editImagePreviewImg.src = '';
+            editImagePreviewWrapper.classList.add('hidden');
+            editImagePlaceholder.classList.remove('hidden');
+        }
+
+        async function handleEditImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showWarningToast('يرجى اختيار ملف صورة صالح');
+                return;
+            }
+            try {
+                editSelectedImageDataUrl = await compressImageToDataUrl(file);
+                editImageUrlInput.value = '';
+                removeCurrentImageFlag = false;
+                editImagePreviewImg.src = editSelectedImageDataUrl;
+                editImagePreviewWrapper.classList.remove('hidden');
+                editImagePlaceholder.classList.add('hidden');
+            } catch (err) {
+                console.error('Image processing error:', err);
+                showErrorToast(err.message || 'تعذر معالجة الصورة');
+            }
+        }
+
+        editImageDropZone.addEventListener('click', (e) => {
+            if (e.target.closest('#clear-edit-image')) return;
+            editImageInput.click();
+        });
+
+        editImageDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            editImageDropZone.classList.add('border-cyan-500');
+        });
+
+        editImageDropZone.addEventListener('dragleave', () => {
+            editImageDropZone.classList.remove('border-cyan-500');
+        });
+
+        editImageDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            editImageDropZone.classList.remove('border-cyan-500');
+            if (e.dataTransfer.files.length > 0) {
+                handleEditImageFile(e.dataTransfer.files[0]);
+            }
+        });
 
         editImageInput.addEventListener('change', (e) => {
             if (e.target.files.length > 0) {
-                const file = e.target.files[0];
-                if (!file.type.startsWith('image/')) return;
-                editSelectedImage = file;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    editImagePreviewImg.src = ev.target.result;
-                    editImagePreviewImg.classList.remove('hidden');
-                    editImagePlaceholder.classList.add('hidden');
-                };
-                reader.readAsDataURL(file);
+                handleEditImageFile(e.target.files[0]);
+            }
+        });
+
+        clearEditImageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearEditNewImageSelection();
+        });
+
+        editImageUrlInput.addEventListener('input', () => {
+            if (editImageUrlInput.value.trim()) {
+                clearEditNewImageSelection();
+                removeCurrentImageFlag = false;
             }
         });
 
@@ -1048,6 +1196,7 @@
         document.getElementById('remove-current-image').addEventListener('click', () => {
             document.getElementById('edit-current-image-container').classList.add('hidden');
             document.getElementById('edit-project-old-image').value = '';
+            editImageUrlInput.value = '';
             removeCurrentImageFlag = true;
         });
 
@@ -1056,11 +1205,10 @@
             editModal.classList.add('hidden');
             editProjectForm.reset();
             editSelectedCategory = '';
-            editSelectedImage = null;
+            clearEditNewImageSelection();
+            editImageUrlInput.value = '';
             removeCurrentImageFlag = false;
             editCategoryOptions.forEach(o => o.classList.remove('selected', 'border-cyan-500', 'bg-cyan-500/10'));
-            editImagePreviewImg.classList.add('hidden');
-            editImagePlaceholder.classList.remove('hidden');
             document.getElementById('edit-current-image-container').classList.add('hidden');
         }
 
@@ -1100,19 +1248,21 @@
                 }
             });
 
+            // Reset new image preview
+            clearEditNewImageSelection();
+            editImageUrlInput.value = '';
+            removeCurrentImageFlag = false;
+
             // Show current image if exists
             if (project.image) {
                 document.getElementById('edit-current-image').src = project.image;
                 document.getElementById('edit-current-image-container').classList.remove('hidden');
+                if (project.image.startsWith('http://') || project.image.startsWith('https://')) {
+                    editImageUrlInput.value = project.image;
+                }
             } else {
                 document.getElementById('edit-current-image-container').classList.add('hidden');
             }
-
-            // Reset new image preview
-            editImagePreviewImg.classList.add('hidden');
-            editImagePlaceholder.classList.remove('hidden');
-            editSelectedImage = null;
-            removeCurrentImageFlag = false;
 
             // Show modal
             editModal.classList.remove('hidden');
@@ -1135,11 +1285,10 @@
                 const projectId = document.getElementById('edit-project-id').value;
                 let imageUrl = document.getElementById('edit-project-old-image').value;
                 
-                // Upload new image if selected
-                if (editSelectedImage) {
-                    const imageRef = storageRef(storage, `projects/${Date.now()}_${editSelectedImage.name}`);
-                    await uploadBytes(imageRef, editSelectedImage);
-                    imageUrl = await getDownloadURL(imageRef);
+                if (editSelectedImageDataUrl) {
+                    imageUrl = editSelectedImageDataUrl;
+                } else if (editImageUrlInput.value.trim()) {
+                    imageUrl = editImageUrlInput.value.trim();
                 } else if (removeCurrentImageFlag) {
                     imageUrl = '';
                 }
