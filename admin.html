@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-motion="live">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="site.js"></script>
     <meta name="robots" content="noindex, nofollow">
     <title>لوحة الإدارة | تركي المطيري</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts (Tajawal) -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Fonts: Inter + IBM Plex Sans Arabic + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+            background: #09090b;
             min-height: 100vh;
         }
 
@@ -29,12 +32,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .text-gradient {
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        .text-accent { color: var(--accent); }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -89,18 +87,24 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body class="text-white antialiased">
 
     <!-- Login Section -->
-    <div id="login-section" class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div id="login-section" class="min-h-screen flex items-center justify-center px-6 py-12 relative">
+        <button type="button" class="theme-toggle fixed top-5 left-5 z-50" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="التبديل إلى الوضع الفاتح">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path></svg>
+            <span data-theme-label>فاتح</span>
+        </button>
         <div class="glass rounded-3xl p-10 w-full max-w-md text-center">
             <!-- Logo -->
             <div class="mb-8">
-                <div class="w-20 h-20 mx-auto bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/30">
+                <div class="w-20 h-20 mx-auto bg-slate-800 rounded-xl flex items-center justify-center mb-4">
                     <i class="fa-solid fa-shield-halved text-4xl text-white"></i>
                 </div>
-                <h1 class="text-2xl font-bold">لوحة <span class="text-gradient">الإدارة</span></h1>
+                <h1 class="text-2xl font-bold">لوحة <span class="text-accent">الإدارة</span></h1>
                 <p class="text-slate-400 text-sm mt-2">تسجيل الدخول للوصول</p>
             </div>
 
@@ -131,20 +135,11 @@
                 </div>
 
                 <button type="submit" id="login-btn" 
-                    class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-cyan-500/20 transition-all transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                    class="w-full bg-cyan-500 text-slate-950 font-bold py-3 rounded-lg flex justify-center items-center gap-2">
                     <span id="login-btn-text">تسجيل الدخول</span>
                     <i id="login-btn-icon" class="fa-solid fa-arrow-left"></i>
-                    <i id="login-btn-loader" class="fa-solid fa-circle-notch fa-spin hidden"></i>
                 </button>
             </form>
-
-            <!-- Register Link -->
-            <div class="mt-6 pt-6 border-t border-white/10">
-                <p class="text-slate-400 text-sm">ليس لديك حساب؟</p>
-                <button id="show-register" class="text-cyan-400 hover:text-cyan-300 font-medium mt-1">
-                    إنشاء حساب جديد
-                </button>
-            </div>
 
             <!-- Back to Site -->
             <a href="projects.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white mt-6 text-sm">
@@ -154,70 +149,13 @@
         </div>
     </div>
 
-    <!-- Register Section -->
-    <div id="register-section" class="hidden min-h-screen flex items-center justify-center px-6 py-12">
-        <div class="glass rounded-3xl p-10 w-full max-w-md text-center">
-            <!-- Logo -->
-            <div class="mb-8">
-                <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-purple-500/30">
-                    <i class="fa-solid fa-user-plus text-4xl text-white"></i>
-                </div>
-                <h1 class="text-2xl font-bold">إنشاء <span class="text-gradient">حساب</span></h1>
-                <p class="text-slate-400 text-sm mt-2">سجل للوصول للوحة الإدارة</p>
-            </div>
-
-            <!-- Register Form -->
-            <form id="register-form" class="space-y-5">
-                <div>
-                    <label class="block text-slate-400 mb-2 text-sm text-right">الاسم</label>
-                    <input type="text" id="register-name" required 
-                        class="input-field w-full rounded-xl px-4 py-3 text-white focus:outline-none"
-                        placeholder="اسمك الكريم">
-                </div>
-                <div>
-                    <label class="block text-slate-400 mb-2 text-sm text-right">البريد الإلكتروني</label>
-                    <input type="email" id="register-email" required 
-                        class="input-field w-full rounded-xl px-4 py-3 text-white focus:outline-none"
-                        placeholder="example@email.com">
-                </div>
-                <div>
-                    <label class="block text-slate-400 mb-2 text-sm text-right">كلمة المرور</label>
-                    <input type="password" id="register-password" required minlength="6"
-                        class="input-field w-full rounded-xl px-4 py-3 text-white focus:outline-none"
-                        placeholder="6 أحرف على الأقل">
-                </div>
-
-                <!-- Error Message -->
-                <div id="register-error" class="hidden text-red-400 text-sm bg-red-500/10 border border-red-500/30 rounded-lg p-3">
-                    <i class="fa-solid fa-circle-exclamation ml-2"></i>
-                    <span id="register-error-text">خطأ في التسجيل</span>
-                </div>
-
-                <button type="submit" id="register-btn" 
-                    class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-purple-500/20 transition-all transform hover:-translate-y-1 flex justify-center items-center gap-2">
-                    <span id="register-btn-text">إنشاء الحساب</span>
-                    <i id="register-btn-icon" class="fa-solid fa-user-check"></i>
-                    <i id="register-btn-loader" class="fa-solid fa-circle-notch fa-spin hidden"></i>
-                </button>
-            </form>
-
-            <!-- Back to Login -->
-            <div class="mt-6 pt-6 border-t border-white/10">
-                <button id="show-login" class="text-cyan-400 hover:text-cyan-300 font-medium">
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                    العودة لتسجيل الدخول
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Admin Dashboard -->
     <div id="admin-section" class="hidden min-h-screen">
         <!-- Header -->
         <header class="glass border-b border-white/10 sticky top-0 z-50">
             <div class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center">
+                    <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center">
                         <i class="fa-solid fa-shield-halved text-white"></i>
                     </div>
                     <div>
@@ -225,10 +163,21 @@
                         <p id="admin-email" class="text-xs text-slate-400">admin@example.com</p>
                     </div>
                 </div>
-                <button id="logout-btn" class="flex items-center gap-2 text-slate-400 hover:text-red-400 transition-colors">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span class="hidden sm:inline">تسجيل الخروج</span>
-                </button>
+                <div class="flex items-center gap-3">
+                    <a href="projects.html" aria-label="العودة للموقع" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">العودة للموقع</span>
+                    </a>
+                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="التبديل إلى الوضع الفاتح">
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path></svg>
+                        <span data-theme-label>فاتح</span>
+                    </button>
+                    <button id="logout-btn" class="flex items-center gap-2 text-slate-400 hover:text-red-400 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">تسجيل الخروج</span>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -328,22 +277,22 @@
                         <div>
                             <label class="block text-slate-400 mb-2 text-sm">أيقونة المشروع</label>
                             <select id="project-icon" class="input-field w-full rounded-xl px-4 py-3 text-white focus:outline-none">
-                                <option value="fa-solid fa-chart-line">📊 رسم بياني</option>
-                                <option value="fa-solid fa-brain">🧠 دماغ</option>
-                                <option value="fa-solid fa-robot">🤖 روبوت</option>
-                                <option value="fa-solid fa-database">💾 قاعدة بيانات</option>
-                                <option value="fa-solid fa-code">💻 كود</option>
-                                <option value="fa-solid fa-globe">🌐 ويب</option>
-                                <option value="fa-solid fa-mobile-screen">📱 موبايل</option>
-                                <option value="fa-solid fa-lock">🔒 أمان</option>
-                                <option value="fa-solid fa-graduation-cap">🎓 تعليم</option>
-                                <option value="fa-solid fa-building-columns">🏛️ بنك</option>
+                                <option value="fa-solid fa-chart-line">رسم بياني</option>
+                                <option value="fa-solid fa-brain">دماغ</option>
+                                <option value="fa-solid fa-robot">روبوت</option>
+                                <option value="fa-solid fa-database">قاعدة بيانات</option>
+                                <option value="fa-solid fa-code">كود</option>
+                                <option value="fa-solid fa-globe">ويب</option>
+                                <option value="fa-solid fa-mobile-screen">موبايل</option>
+                                <option value="fa-solid fa-lock">أمان</option>
+                                <option value="fa-solid fa-graduation-cap">تعليم</option>
+                                <option value="fa-solid fa-building-columns">بنك</option>
                             </select>
                         </div>
 
                         <!-- Submit Button -->
                         <button type="submit" id="add-project-btn"
-                            class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-green-500/20 transition-all transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                            class="w-full bg-cyan-500 text-slate-950 font-bold py-4 rounded-lg flex justify-center items-center gap-2">
                             <i class="fa-solid fa-plus"></i>
                             <span>إضافة المشروع</span>
                         </button>
@@ -363,14 +312,14 @@
 
                         <div id="project-preview" class="project-card-preview rounded-2xl p-6">
                             <div class="flex justify-between items-start mb-4">
-                                <div class="p-3 bg-green-500/10 rounded-lg">
+                                <div id="preview-icon-container" class="p-3 bg-green-500/10 rounded-lg">
                                     <i id="preview-icon" class="fa-solid fa-chart-line text-2xl text-green-400"></i>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span id="preview-category-badge" class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Data Science</span>
                                 </div>
                             </div>
-                            <img id="preview-image" src="" alt="" class="hidden w-full h-36 object-cover rounded-lg mb-4">
+                            <img id="preview-image" src="" alt="" class="hidden w-full aspect-video object-cover rounded-lg mb-4">
                             <h3 id="preview-title" class="text-xl font-bold mb-2">عنوان المشروع</h3>
                             <p id="preview-description" class="text-slate-400 text-sm mb-4 h-16 overflow-hidden">
                                 وصف المشروع سيظهر هنا...
@@ -387,14 +336,136 @@
                             <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
                                 <i class="fa-solid fa-clock-rotate-left text-purple-400"></i>
                             </div>
-                            المشاريع المضافة
+                            مشاريع الموقع
                         </h2>
+                        <p id="featured-projects-count" class="text-sm text-slate-400 mb-4">أضف حتى 3 مشاريع إلى الصفحة الرئيسية، ثم رتّبها بالأسهم.</p>
+
+                        <div class="mb-4">
+                            <label for="project-search" class="block text-sm text-slate-400 mb-2">ابحث في جميع المشاريع</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true"></i>
+                                <input id="project-search" type="search" autocomplete="off" placeholder="اسم المشروع، التصنيف، اللغة أو الوسوم"
+                                    class="w-full bg-[#060913]/80 border border-white/10 rounded-xl pr-11 pl-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-400">
+                            </div>
+                            <p id="project-search-results" class="text-xs text-slate-500 mt-2" role="status" aria-live="polite"></p>
+                        </div>
 
                         <div id="recent-projects" class="space-y-4 max-h-96 overflow-y-auto">
                             <div class="text-center py-8 text-slate-500">
                                 <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
-                                <p>لا توجد مشاريع مضافة بعد</p>
+                                <p>جاري تحميل المشاريع...</p>
                             </div>
+                        </div>
+                        <p id="project-search-empty" class="hidden text-center py-5 text-slate-500">لا توجد مشاريع تطابق بحثك.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Source Contributions Manager -->
+            <div class="mt-12 grid lg:grid-cols-12 gap-8">
+                <!-- Add Contribution Form + PR Picker -->
+                <div class="lg:col-span-7 glass rounded-3xl p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <h2 class="text-2xl font-bold flex items-center gap-3">
+                            <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-code-pull-request text-emerald-400"></i>
+                            </div>
+                            إضافة مساهمة مفتوحة المصدر (Open Source)
+                        </h2>
+                    </div>
+
+                    <form id="add-oss-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-400 mb-1.5 text-sm">اسم المشروع / المستودع</label>
+                                <input type="text" id="oss-repo" required
+                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                                    placeholder="مثال: pandas-dev/pandas" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1.5 text-sm">النوع / الشارة</label>
+                                <select id="oss-badge" class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                                    <option value="Merged PR">Merged PR</option>
+                                    <option value="Open PR">Open PR</option>
+                                    <option value="Bug Fix">Bug Fix</option>
+                                    <option value="Feature">Feature</option>
+                                    <option value="Documentation">Documentation</option>
+                                    <option value="Automation">Automation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-400 mb-1.5 text-sm">عنوان المساهمة</label>
+                            <input type="text" id="oss-title" required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                                placeholder="مثال: تحسين أداء دالة التحليل أو إصلاح خطأ">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-400 mb-1.5 text-sm">وصف المساهمة (يظهر للـ HR)</label>
+                            <textarea id="oss-description" required rows="3"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                                placeholder="اشرح باختصار المشكلة التي حللتها أو الميزة التي أضفتها..."></textarea>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-400 mb-1.5 text-sm">الأثر / النتيجة (اختياري)</label>
+                                <input type="text" id="oss-impact"
+                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                                    placeholder="مثال: تم الدمج في الإصدار الرسمي">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1.5 text-sm">رابط الـ PR أو المشروع</label>
+                                <input type="url" id="oss-url" required
+                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                                    placeholder="https://github.com/..." dir="ltr">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="add-oss-btn"
+                            class="w-full bg-cyan-500 text-slate-950 font-bold py-3.5 rounded-lg flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة المساهمة للموقع</span>
+                        </button>
+                    </form>
+
+                    <!-- PR Picker from GitHub -->
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-github text-cyan-400"></i>
+                                    <span>اختار من الـ PRs الخاصة بك</span>
+                                </h3>
+                                <p class="text-xs text-slate-400">اضغط على أي PR لتعبئة الحقول تلقائياً ثم أضف وصفك المخصص</p>
+                            </div>
+                            <button type="button" id="fetch-github-prs-btn"
+                                class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-cyan-500/30 rounded-xl text-xs font-semibold text-cyan-300 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>جلب الـ PRs</span>
+                            </button>
+                        </div>
+
+                        <div id="github-prs-picker" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                            <p class="text-xs text-slate-500 text-center py-4">اضغط "جلب الـ PRs" لعرض مساهماتك على GitHub واختيار ما تريد إضافته.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Contributions List -->
+                <div class="lg:col-span-5 glass rounded-3xl p-8">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-list-check text-cyan-400"></i>
+                        </div>
+                        المساهمات المعروضة
+                    </h2>
+                    <div id="saved-contributions-list" class="space-y-3 max-h-[540px] overflow-y-auto">
+                        <div class="text-center py-8 text-slate-500 text-sm">
+                            <i class="fa-solid fa-code-branch text-3xl mb-2 block"></i>
+                            لا توجد مساهمات مضافة بعد
                         </div>
                     </div>
                 </div>
@@ -479,16 +550,16 @@
                     <div>
                         <label class="block text-slate-400 mb-2 text-sm">أيقونة المشروع</label>
                         <select id="edit-project-icon" class="input-field w-full rounded-xl px-4 py-3 text-white focus:outline-none">
-                            <option value="fa-solid fa-chart-line">📊 رسم بياني</option>
-                            <option value="fa-solid fa-brain">🧠 دماغ</option>
-                            <option value="fa-solid fa-robot">🤖 روبوت</option>
-                            <option value="fa-solid fa-database">💾 قاعدة بيانات</option>
-                            <option value="fa-solid fa-code">💻 كود</option>
-                            <option value="fa-solid fa-globe">🌐 ويب</option>
-                            <option value="fa-solid fa-mobile-screen">📱 موبايل</option>
-                            <option value="fa-solid fa-lock">🔒 أمان</option>
-                            <option value="fa-solid fa-graduation-cap">🎓 تعليم</option>
-                            <option value="fa-solid fa-building-columns">🏛️ بنك</option>
+                            <option value="fa-solid fa-chart-line">رسم بياني</option>
+                            <option value="fa-solid fa-brain">دماغ</option>
+                            <option value="fa-solid fa-robot">روبوت</option>
+                            <option value="fa-solid fa-database">قاعدة بيانات</option>
+                            <option value="fa-solid fa-code">كود</option>
+                            <option value="fa-solid fa-globe">ويب</option>
+                            <option value="fa-solid fa-mobile-screen">موبايل</option>
+                            <option value="fa-solid fa-lock">أمان</option>
+                            <option value="fa-solid fa-graduation-cap">تعليم</option>
+                            <option value="fa-solid fa-building-columns">بنك</option>
                         </select>
                     </div>
 
@@ -527,7 +598,7 @@
                     <!-- Action Buttons -->
                     <div class="flex gap-4 pt-4">
                         <button type="submit" id="save-edit-btn"
-                            class="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2">
+                            class="flex-1 bg-cyan-500 text-slate-950 font-bold py-3 rounded-lg flex justify-center items-center gap-2">
                             <i class="fa-solid fa-check"></i>
                             <span>حفظ التعديلات</span>
                         </button>
@@ -577,7 +648,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, push, onValue, serverTimestamp, remove, update, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         // Firebase Configuration
@@ -599,14 +670,9 @@
 
         // DOM Elements
         const loginSection = document.getElementById('login-section');
-        const registerSection = document.getElementById('register-section');
         const adminSection = document.getElementById('admin-section');
         const loginForm = document.getElementById('login-form');
-        const registerForm = document.getElementById('register-form');
         const loginError = document.getElementById('login-error');
-        const registerError = document.getElementById('register-error');
-        const showRegisterBtn = document.getElementById('show-register');
-        const showLoginBtn = document.getElementById('show-login');
         const logoutBtn = document.getElementById('logout-btn');
         const adminEmail = document.getElementById('admin-email');
 
@@ -619,30 +685,17 @@
             togglePassword.innerHTML = type === 'password' ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
         });
 
-        // Switch between Login & Register
-        showRegisterBtn.addEventListener('click', () => {
-            loginSection.classList.add('hidden');
-            registerSection.classList.remove('hidden');
-        });
-
-        showLoginBtn.addEventListener('click', () => {
-            registerSection.classList.add('hidden');
-            loginSection.classList.remove('hidden');
-        });
-
         // Auth State Observer
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // Check if just logged in (redirect to projects)
                 const justLoggedIn = sessionStorage.getItem('justLoggedIn');
                 if (justLoggedIn) {
                     sessionStorage.removeItem('justLoggedIn');
                     window.location.href = 'projects.html';
                     return;
                 }
-                
+
                 loginSection.classList.add('hidden');
-                registerSection.classList.add('hidden');
                 adminSection.classList.remove('hidden');
                 adminEmail.textContent = user.email;
                 loadProjects();
@@ -659,13 +712,9 @@
             const password = document.getElementById('login-password').value;
             const btn = document.getElementById('login-btn');
             const btnText = document.getElementById('login-btn-text');
-            const btnIcon = document.getElementById('login-btn-icon');
-            const btnLoader = document.getElementById('login-btn-loader');
-
             btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
             btnText.textContent = 'جاري الدخول...';
-            btnIcon.classList.add('hidden');
-            btnLoader.classList.remove('hidden');
             loginError.classList.add('hidden');
 
             try {
@@ -678,43 +727,8 @@
                 document.getElementById('error-text').textContent = getErrorMessage(error.code);
             } finally {
                 btn.disabled = false;
+                btn.setAttribute('aria-busy', 'false');
                 btnText.textContent = 'تسجيل الدخول';
-                btnIcon.classList.remove('hidden');
-                btnLoader.classList.add('hidden');
-            }
-        });
-
-        // Register
-        registerForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('register-name').value;
-            const email = document.getElementById('register-email').value;
-            const password = document.getElementById('register-password').value;
-            const btn = document.getElementById('register-btn');
-            const btnText = document.getElementById('register-btn-text');
-            const btnIcon = document.getElementById('register-btn-icon');
-            const btnLoader = document.getElementById('register-btn-loader');
-
-            btn.disabled = true;
-            btnText.textContent = 'جاري الإنشاء...';
-            btnIcon.classList.add('hidden');
-            btnLoader.classList.remove('hidden');
-            registerError.classList.add('hidden');
-
-            try {
-                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-                await updateProfile(userCredential.user, { displayName: name });
-                sessionStorage.setItem('justLoggedIn', 'true');
-                // Redirect immediately to projects page
-                window.location.href = 'projects.html';
-            } catch (error) {
-                registerError.classList.remove('hidden');
-                document.getElementById('register-error-text').textContent = getErrorMessage(error.code);
-            } finally {
-                btn.disabled = false;
-                btnText.textContent = 'إنشاء الحساب';
-                btnIcon.classList.remove('hidden');
-                btnLoader.classList.add('hidden');
             }
         });
 
@@ -730,8 +744,6 @@
                 'auth/user-disabled': 'تم تعطيل هذا الحساب',
                 'auth/user-not-found': 'لا يوجد حساب بهذا البريد',
                 'auth/wrong-password': 'كلمة المرور غير صحيحة',
-                'auth/email-already-in-use': 'البريد مستخدم بالفعل',
-                'auth/weak-password': 'كلمة المرور ضعيفة جداً',
                 'auth/invalid-credential': 'بيانات الدخول غير صحيحة'
             };
             return messages[code] || 'حدث خطأ غير متوقع';
@@ -740,7 +752,7 @@
         // ========================================
         // Image Compression Helper (Client-Side -> Base64)
         // ========================================
-        function compressImageToDataUrl(file, maxWidth = 800, maxHeight = 600, quality = 0.78) {
+        function compressImageToDataUrl(file, maxWidth = 1280, maxHeight = 900, quality = 0.88) {
             return new Promise((resolve, reject) => {
                 if (!file || !file.type.startsWith('image/')) {
                     reject(new Error('يرجى اختيار ملف صورة صالح'));
@@ -764,9 +776,12 @@
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
-                        if (dataUrl.length > 400 * 1024) {
-                            dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                        if (dataUrl.length > 650 * 1024) {
+                            dataUrl = canvas.toDataURL('image/webp', 0.72);
                         }
                         resolve(dataUrl);
                     };
@@ -904,9 +919,11 @@
             if (imageSrc) {
                 previewImage.src = imageSrc;
                 previewImage.classList.remove('hidden');
+                document.getElementById('preview-icon-container').classList.add('hidden');
             } else {
                 previewImage.src = '';
                 previewImage.classList.add('hidden');
+                document.getElementById('preview-icon-container').classList.remove('hidden');
             }
 
             // Update tags
@@ -948,7 +965,7 @@
 
             const btn = document.getElementById('add-project-btn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري الإضافة...';
+            btn.textContent = 'جارٍ الإضافة...';
 
             try {
                 const imageUrl = selectedImageDataUrl || projectImageUrlInput.value.trim() || '';
@@ -987,81 +1004,358 @@
         });
 
         // Load Projects
-        function loadProjects() {
-            const projectsRef = ref(db, 'projects');
-            onValue(projectsRef, (snapshot) => {
-                const container = document.getElementById('recent-projects');
-                container.innerHTML = '';
+        const maxFeaturedProjects = 3;
+        let featuredProjectCount = 0;
+        let featuredUpdateInProgress = false;
+        let catalogProjects = [];
+        let firebaseProjects = [];
+        let catalogProjectsLoaded = false;
+        let firebaseProjectsLoaded = false;
 
-                if (!snapshot.exists()) {
-                    container.innerHTML = `
-                        <div class="text-center py-8 text-slate-500">
-                            <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
-                            <p>لا توجد مشاريع مضافة بعد</p>
+        function syncFeaturedProjectButtons() {
+            document.querySelectorAll('.featured-project-toggle').forEach(button => {
+                const isFeatured = button.dataset.featured === 'true';
+                button.disabled = featuredUpdateInProgress || (!isFeatured && featuredProjectCount >= maxFeaturedProjects);
+                button.setAttribute('aria-pressed', String(isFeatured));
+            });
+            document.querySelectorAll('.featured-order-up, .featured-order-down').forEach(button => {
+                button.disabled = featuredUpdateInProgress || button.dataset.boundaryDisabled === 'true';
+            });
+        }
+
+        function normalizeProjectSearch(value) {
+            return String(value || '')
+                .toLowerCase()
+                .replace(/[\u064B-\u065F\u0670\u0300-\u036f]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ى/g, 'ي');
+        }
+
+        function applyProjectSearchFilter() {
+            const query = normalizeProjectSearch(document.getElementById('project-search').value.trim());
+            const rows = Array.from(document.querySelectorAll('[data-admin-project-row]'));
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const matches = !query || row.dataset.projectSearch.includes(query);
+                row.style.display = matches ? '' : 'none';
+                if (matches) visibleCount++;
+            });
+
+            document.getElementById('project-search-empty').classList.toggle('hidden', !query || visibleCount > 0);
+            document.getElementById('project-search-results').textContent = query
+                ? `نتائج البحث: ${visibleCount} من ${rows.length}`
+                : `إجمالي المشاريع: ${rows.length}`;
+        }
+
+        function loadCatalogProjects() {
+            return fetch('projects.html')
+                .then(response => {
+                    if (!response.ok) throw new Error(`تعذر تحميل صفحة المشاريع (${response.status}).`);
+                    return response.text().then(markup => ({ markup, url: response.url }));
+                })
+                .then(({ markup, url }) => {
+                    const projectsDocument = new DOMParser().parseFromString(markup, 'text/html');
+                    return Array.from(projectsDocument.querySelectorAll('#projects-grid > .project-card:not(.firebase-project)'))
+                        .map(card => {
+                            const imagePath = card.querySelector('img')?.getAttribute('src') || '';
+                            const title = card.dataset.title || card.querySelector('h3')?.textContent.trim() || 'مشروع';
+                            const link = card.getAttribute('href') || '';
+                            const linkSlug = link ? new URL(link, url).pathname.split('/').filter(Boolean).pop() : '';
+                            const generatedId = (linkSlug || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                            return {
+                                id: card.dataset.projectId || `catalog-${generatedId}`,
+                                title,
+                                description: card.querySelector('p')?.textContent.trim() || '',
+                                link,
+                                category: card.dataset.category || 'data-science',
+                                tags: card.dataset.tags || '',
+                                language: card.dataset.language || '',
+                                icon: card.querySelector('i')?.getAttribute('class') || 'fa-solid fa-chart-line',
+                                image: imagePath ? new URL(imagePath, url).href : '',
+                                isCatalogProject: true
+                            };
+                        })
+                        .filter(project => project.id && project.link);
+                });
+        }
+
+        function getManageableProjects() {
+            const catalogIds = new Set(catalogProjects.map(project => project.id));
+            const savedCatalogProjects = new Map(
+                firebaseProjects
+                    .filter(project => catalogIds.has(project.id))
+                    .map(project => [project.id, project])
+            );
+            const builtInProjects = catalogProjects.map(project => {
+                const savedProject = savedCatalogProjects.get(project.id);
+                return {
+                    ...project,
+                    featured: savedProject?.featured === true,
+                    featuredAt: savedProject?.featuredAt || null,
+                    featuredOrder: savedProject?.featuredOrder
+                };
+            });
+            const userProjects = firebaseProjects.filter(project => !catalogIds.has(project.id));
+            return [...builtInProjects, ...userProjects];
+        }
+
+        function compareFeaturedProjects(a, b) {
+            const orderA = Number.isFinite(a.featuredOrder) ? a.featuredOrder : Number.MAX_SAFE_INTEGER;
+            const orderB = Number.isFinite(b.featuredOrder) ? b.featuredOrder : Number.MAX_SAFE_INTEGER;
+            return orderA - orderB || (b.featuredAt || 0) - (a.featuredAt || 0);
+        }
+
+        function getOrderedFeaturedProjects() {
+            return getManageableProjects()
+                .filter(project => project.featured === true)
+                .sort(compareFeaturedProjects);
+        }
+
+        async function saveFeaturedProjectSelection(project, nextFeatured) {
+            const selectedProjects = getOrderedFeaturedProjects().filter(item => item.id !== project.id);
+            const updates = {};
+
+            if (nextFeatured) {
+                if (project.isCatalogProject && !firebaseProjects.some(item => item.id === project.id)) {
+                    updates[`${project.id}/title`] = project.title;
+                    updates[`${project.id}/description`] = project.description;
+                    updates[`${project.id}/link`] = project.link;
+                    updates[`${project.id}/category`] = project.category;
+                    updates[`${project.id}/tags`] = project.tags;
+                    updates[`${project.id}/language`] = project.language;
+                    updates[`${project.id}/icon`] = project.icon;
+                    updates[`${project.id}/image`] = project.image;
+                    updates[`${project.id}/catalogSource`] = true;
+                }
+                updates[`${project.id}/featured`] = true;
+                updates[`${project.id}/featuredAt`] = serverTimestamp();
+                selectedProjects.push(project);
+            } else {
+                updates[`${project.id}/featured`] = false;
+                updates[`${project.id}/featuredAt`] = null;
+                updates[`${project.id}/featuredOrder`] = null;
+            }
+
+            selectedProjects.forEach((item, index) => {
+                updates[`${item.id}/featuredOrder`] = index;
+            });
+
+            await update(ref(db, 'projects'), updates);
+        }
+
+        async function moveFeaturedProject(projectId, direction) {
+            if (featuredUpdateInProgress) return;
+
+            const selectedProjects = getOrderedFeaturedProjects();
+            const currentIndex = selectedProjects.findIndex(project => project.id === projectId);
+            const targetIndex = currentIndex + direction;
+            if (currentIndex < 0 || targetIndex < 0 || targetIndex >= selectedProjects.length) return;
+
+            [selectedProjects[currentIndex], selectedProjects[targetIndex]] =
+                [selectedProjects[targetIndex], selectedProjects[currentIndex]];
+
+            featuredUpdateInProgress = true;
+            syncFeaturedProjectButtons();
+
+            try {
+                const updates = {};
+                selectedProjects.forEach((project, index) => {
+                    updates[`${project.id}/featuredOrder`] = index;
+                });
+                await update(ref(db, 'projects'), updates);
+                showSuccessToast('تم تحديث ترتيب المشاريع المميزة.');
+            } catch (error) {
+                console.error('Featured project ordering failed:', error);
+                showErrorToast('تعذر تحديث ترتيب المشاريع: ' + error.message);
+            } finally {
+                featuredUpdateInProgress = false;
+                syncFeaturedProjectButtons();
+            }
+        }
+
+        function renderProjects() {
+            if (!catalogProjectsLoaded && !firebaseProjectsLoaded) return;
+
+            const container = document.getElementById('recent-projects');
+            const projects = getManageableProjects();
+            const selectedProjects = projects.filter(project => project.featured === true).sort(compareFeaturedProjects);
+            const selectedOrder = new Map(selectedProjects.map((project, index) => [project.id, index]));
+            container.innerHTML = '';
+            featuredProjectCount = projects.filter(project => project.featured === true).length;
+            document.getElementById('featured-projects-count').textContent =
+                `المثبتة في الرئيسية: ${featuredProjectCount}/${maxFeaturedProjects} من ${projects.length} مشروعاً — استخدم الأسهم لترتيبها.`;
+
+            if (projects.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-500">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                        <p>لا توجد مشاريع متاحة للاختيار</p>
+                    </div>
+                `;
+                applyProjectSearchFilter();
+                return;
+            }
+
+            projects.slice().reverse().forEach(project => {
+                const categoryColors = {
+                    'data-science': 'bg-green-500/20 text-green-400',
+                    'ml': 'bg-yellow-500/20 text-yellow-400',
+                    'ai': 'bg-purple-500/20 text-purple-400',
+                    'web': 'bg-cyan-500/20 text-cyan-400'
+                };
+
+                const thumbHtml = project.image
+                    ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'" class="w-10 h-10 rounded-lg object-cover border border-white/10">`
+                    : `<div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center"><i class="${project.icon || 'fa-solid fa-chart-line'} text-white"></i></div>`;
+
+                const projectActions = project.isCatalogProject ? '' : `
+                    <button class="edit-project w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors flex items-center justify-center" data-id="${project.id}" title="تعديل">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button class="delete-project w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors flex items-center justify-center" data-id="${project.id}" title="حذف">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                const projectOrder = selectedOrder.get(project.id);
+                const orderControls = project.featured ? `
+                    <div class="flex items-center gap-1">
+                        <span class="min-w-7 text-center font-mono-code text-xs text-cyan-300" aria-label="الترتيب ${projectOrder + 1}">#${projectOrder + 1}</span>
+                        <button type="button" class="featured-order-up w-8 h-8 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            data-id="${project.id}" data-boundary-disabled="${projectOrder === 0}"
+                            aria-label="تقديم ${project.title} في الترتيب" title="تقديم في الترتيب">
+                            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="featured-order-down w-8 h-8 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            data-id="${project.id}" data-boundary-disabled="${projectOrder === selectedProjects.length - 1}"
+                            aria-label="تأخير ${project.title} في الترتيب" title="تأخير في الترتيب">
+                            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                ` : '';
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-4 bg-slate-800/50 rounded-xl border border-white/5 hover:border-white/10 transition-all';
+                div.dataset.adminProjectRow = 'true';
+                div.dataset.projectSearch = normalizeProjectSearch([
+                    project.title,
+                    project.description,
+                    project.category,
+                    project.language,
+                    project.tags,
+                    project.link
+                ].join(' '));
+                div.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        ${thumbHtml}
+                        <div>
+                            <h4 class="font-bold">${project.title}</h4>
+                            <span class="text-xs ${categoryColors[project.category] || 'bg-slate-500/20 text-slate-400'} px-2 py-0.5 rounded-full">${project.category}</span>
+                            ${project.isCatalogProject ? '<span class="text-xs text-slate-500 mr-2">من قسم المشاريع</span>' : ''}
                         </div>
-                    `;
-                    return;
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${orderControls}
+                        <button type="button" class="featured-project-toggle flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs transition-colors ${project.featured === true ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300' : 'border-white/10 bg-slate-900/50 text-slate-400'}"
+                            data-id="${project.id}" data-featured="${project.featured === true}"
+                            aria-pressed="${project.featured === true}"
+                            aria-label="${project.featured === true ? 'إزالة المشروع من الرئيسية' : 'إضافة المشروع إلى الرئيسية'}">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <span>${project.featured === true ? 'إزالة' : 'إضافة للرئيسية'}</span>
+                        </button>
+                        ${projectActions}
+                    </div>
+                `;
+                container.appendChild(div);
+
+                div.querySelector('.featured-project-toggle').addEventListener('click', async event => {
+                    if (featuredUpdateInProgress) return;
+
+                    const button = event.currentTarget;
+                    const nextFeatured = button.dataset.featured !== 'true';
+                    if (nextFeatured && featuredProjectCount >= maxFeaturedProjects) {
+                        showWarningToast(`يمكن إبراز ${maxFeaturedProjects} مشاريع كحد أقصى.`);
+                        return;
+                    }
+
+                    featuredUpdateInProgress = true;
+                    syncFeaturedProjectButtons();
+
+                    try {
+                        await saveFeaturedProjectSelection(project, nextFeatured);
+                        showSuccessToast(nextFeatured
+                            ? 'تمت إضافة المشروع إلى الصفحة الرئيسية.'
+                            : 'تمت إزالة المشروع من الصفحة الرئيسية.');
+                    } catch (error) {
+                        console.error('Featured project update failed:', error);
+                        showErrorToast('تعذر تحديث المشاريع المميزة: ' + error.message);
+                    } finally {
+                        featuredUpdateInProgress = false;
+                        syncFeaturedProjectButtons();
+                    }
+                });
+
+                div.querySelector('.featured-order-up')?.addEventListener('click', () => {
+                    moveFeaturedProject(project.id, -1);
+                });
+                div.querySelector('.featured-order-down')?.addEventListener('click', () => {
+                    moveFeaturedProject(project.id, 1);
+                });
+
+                const editButton = div.querySelector('.edit-project');
+                if (editButton) {
+                    editButton.addEventListener('click', () => openEditModal(project.id));
                 }
 
-                const projects = [];
-                snapshot.forEach((child) => {
-                    projects.push({ id: child.key, ...child.val() });
-                });
-
-                projects.reverse().forEach(project => {
-                    const categoryColors = {
-                        'data-science': 'bg-green-500/20 text-green-400',
-                        'ml': 'bg-yellow-500/20 text-yellow-400',
-                        'ai': 'bg-purple-500/20 text-purple-400',
-                        'web': 'bg-cyan-500/20 text-cyan-400'
-                    };
-
-                    const thumbHtml = project.image
-                        ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'" class="w-10 h-10 rounded-lg object-cover border border-white/10">`
-                        : `<div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center"><i class="${project.icon} text-white"></i></div>`;
-
-                    const div = document.createElement('div');
-                    div.className = 'flex items-center justify-between p-4 bg-slate-800/50 rounded-xl border border-white/5 hover:border-white/10 transition-all';
-                    div.innerHTML = `
-                        <div class="flex items-center gap-4">
-                            ${thumbHtml}
-                            <div>
-                                <h4 class="font-bold">${project.title}</h4>
-                                <span class="text-xs ${categoryColors[project.category] || 'bg-slate-500/20 text-slate-400'} px-2 py-0.5 rounded-full">${project.category}</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button class="edit-project w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors flex items-center justify-center" data-id="${project.id}" title="تعديل">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <button class="delete-project w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors flex items-center justify-center" data-id="${project.id}" title="حذف">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                    container.appendChild(div);
-                });
-
-                // Edit handlers
-                document.querySelectorAll('.edit-project').forEach(btn => {
-                    btn.addEventListener('click', async (e) => {
-                        const id = e.currentTarget.dataset.id;
-                        openEditModal(id);
-                    });
-                });
-
-                // Delete handlers
-                document.querySelectorAll('.delete-project').forEach(btn => {
-                    btn.addEventListener('click', async (e) => {
+                const deleteButton = div.querySelector('.delete-project');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', async () => {
                         if (confirm('هل تريد حذف هذا المشروع؟')) {
-                            const id = e.currentTarget.dataset.id;
-                            await remove(ref(db, `projects/${id}`));
+                            await remove(ref(db, `projects/${project.id}`));
                             showSuccessToast('تم حذف المشروع');
                         }
                     });
+                }
+            });
+
+            applyProjectSearchFilter();
+            syncFeaturedProjectButtons();
+        }
+
+        function loadProjects() {
+            const projectsRef = ref(db, 'projects');
+            loadCatalogProjects()
+                .then(projects => {
+                    catalogProjects = projects;
+                    catalogProjectsLoaded = true;
+                    renderProjects();
+                })
+                .catch(error => {
+                    console.error('Failed to load catalog projects:', error);
+                    catalogProjectsLoaded = true;
+                    showErrorToast('تعذر تحميل مشاريع صفحة المشاريع للاختيار.');
+                    renderProjects();
                 });
+
+            onValue(projectsRef, snapshot => {
+                firebaseProjects = [];
+                if (snapshot.exists()) {
+                    snapshot.forEach(child => {
+                        if (child.key === '_featuredSettings') return;
+                        firebaseProjects.push({ id: child.key, ...child.val() });
+                    });
+                }
+                firebaseProjectsLoaded = true;
+                renderProjects();
+            }, error => {
+                console.error('Failed to load admin projects:', error);
+                firebaseProjectsLoaded = true;
+                showErrorToast('تعذر تحميل المشاريع المحفوظة من قاعدة البيانات.');
+                renderProjects();
             });
         }
+
+        document.getElementById('project-search').addEventListener('input', applyProjectSearchFilter);
 
         // Success Toast
         function showSuccessToast(message) {
@@ -1279,7 +1573,7 @@
 
             const btn = document.getElementById('save-edit-btn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري الحفظ...';
+            btn.textContent = 'جارٍ الحفظ...';
 
             try {
                 const projectId = document.getElementById('edit-project-id').value;
@@ -1316,6 +1610,143 @@
                 btn.innerHTML = '<i class="fa-solid fa-check"></i> حفظ التعديلات';
             }
         });
+
+        // ========================================
+        // Open Source Contributions Manager + PR Picker
+        // ========================================
+        const addOssForm = document.getElementById('add-oss-form');
+        const fetchGithubPrsBtn = document.getElementById('fetch-github-prs-btn');
+        const githubPrsPicker = document.getElementById('github-prs-picker');
+        const savedContributionsList = document.getElementById('saved-contributions-list');
+
+        if (fetchGithubPrsBtn && githubPrsPicker) {
+            fetchGithubPrsBtn.addEventListener('click', async () => {
+                fetchGithubPrsBtn.disabled = true;
+                fetchGithubPrsBtn.textContent = 'جارٍ الجلب...';
+                githubPrsPicker.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">جاري البحث عن الـ PRs في GitHub...</p>';
+
+                try {
+                    const res = await fetch('https://api.github.com/search/issues?q=type:pr+author:turki013&sort=updated&per_page=25');
+                    if (!res.ok) throw new Error('GitHub API error');
+                    const data = await res.json();
+                    const prs = data.items || [];
+
+                    if (prs.length === 0) {
+                        githubPrsPicker.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لم يتم العثور على Pull Requests عامة.</p>';
+                        return;
+                    }
+
+                    githubPrsPicker.innerHTML = prs.map((pr, idx) => {
+                        const repoName = (pr.repository_url || '').replace('https://api.github.com/repos/', '');
+                        const isMerged = pr.pull_request && pr.pull_request.merged_at;
+                        const badgeText = isMerged ? 'Merged PR' : (pr.state === 'open' ? 'Open PR' : 'Closed PR');
+                        const badgeCls = isMerged ? 'bg-purple-500/20 text-purple-300' : (pr.state === 'open' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300');
+                        return `
+                            <button type="button" data-pr-idx="${idx}"
+                                class="pick-pr-btn w-full text-right p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/60 transition-all flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-[11px] text-cyan-300" dir="ltr">${repoName}</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeCls}">${badgeText}</span>
+                                    </div>
+                                    <p class="text-xs text-white font-semibold truncate">${pr.title}</p>
+                                </div>
+                                <span class="text-xs text-cyan-400 shrink-0 font-semibold">اختيار ←</span>
+                            </button>
+                        `;
+                    }).join('');
+
+                    githubPrsPicker.querySelectorAll('.pick-pr-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const pr = prs[Number(btn.dataset.prIdx)];
+                            const repoName = (pr.repository_url || '').replace('https://api.github.com/repos/', '');
+                            const isMerged = pr.pull_request && pr.pull_request.merged_at;
+                            document.getElementById('oss-repo').value = repoName;
+                            document.getElementById('oss-title').value = pr.title;
+                            document.getElementById('oss-url').value = pr.html_url;
+                            document.getElementById('oss-badge').value = isMerged ? 'Merged PR' : 'Open PR';
+                            document.getElementById('oss-impact').value = isMerged ? 'تم الدمج (Merged)' : 'قيد المراجعة';
+                            document.getElementById('oss-description').focus();
+                            showSuccessToast('تم تعبئة بيانات الـ PR — أضف وصفك واضغط إضافة!');
+                        });
+                    });
+                } catch (err) {
+                    githubPrsPicker.innerHTML = '<p class="text-xs text-rose-400 text-center py-4">تعذر جلب الـ PRs من GitHub حالياً.</p>';
+                } finally {
+                    fetchGithubPrsBtn.disabled = false;
+                    fetchGithubPrsBtn.innerHTML = '<i class="fa-solid fa-rotate"></i> <span>جلب الـ PRs</span>';
+                }
+            });
+        }
+
+        if (addOssForm) {
+            addOssForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!auth.currentUser) {
+                    showErrorToast('يجب تسجيل الدخول أولاً');
+                    return;
+                }
+                const btn = document.getElementById('add-oss-btn');
+                btn.disabled = true;
+                try {
+                    await push(ref(db, 'contributions'), {
+                        repo: document.getElementById('oss-repo').value.trim(),
+                        badge: document.getElementById('oss-badge').value,
+                        title: document.getElementById('oss-title').value.trim(),
+                        description: document.getElementById('oss-description').value.trim(),
+                        impact: document.getElementById('oss-impact').value.trim() || 'مساهمة مفتوحة المصدر',
+                        url: document.getElementById('oss-url').value.trim(),
+                        timestamp: serverTimestamp(),
+                        addedByUid: auth.currentUser.uid
+                    });
+                    addOssForm.reset();
+                    showSuccessToast('تمت إضافة المساهمة بنجاح!');
+                } catch (err) {
+                    showErrorToast('فشل الحفظ: ' + (err.message || 'تحقق من Firebase Rules لـ /contributions'));
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        }
+
+        if (savedContributionsList) {
+            onValue(ref(db, 'contributions'), (snapshot) => {
+                if (!snapshot.exists()) {
+                    savedContributionsList.innerHTML = '<div class="text-center py-8 text-slate-500 text-sm"><i class="fa-solid fa-code-branch text-3xl mb-2 block"></i>لا توجد مساهمات مضافة بعد</div>';
+                    return;
+                }
+                const entries = [];
+                snapshot.forEach(child => entries.push({ id: child.key, ...child.val() }));
+                entries.reverse();
+                savedContributionsList.innerHTML = entries.map(item => `
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-mono text-xs text-cyan-300" dir="ltr">${item.repo}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">${item.badge}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white truncate">${item.title}</h4>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${item.description}</p>
+                        </div>
+                        <button type="button" data-oss-id="${item.id}" class="delete-oss-btn w-8 h-8 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-400 hover:text-white flex items-center justify-center shrink-0 transition-colors" title="حذف">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                savedContributionsList.querySelectorAll('.delete-oss-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        if (!confirm('حذف هذه المساهمة؟')) return;
+                        try {
+                            await remove(ref(db, `contributions/${btn.dataset.ossId}`));
+                            showSuccessToast('تم حذف المساهمة');
+                        } catch (err) {
+                            showErrorToast('فشل الحذف: ' + err.message);
+                        }
+                    });
+                });
+            });
+        }
     </script>
 </body>
 </html>

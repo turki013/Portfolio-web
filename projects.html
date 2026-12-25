@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-motion="live">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="site.js"></script>
     
     <!-- SEO Meta Tags -->
     <title>مشاريع تركي المطيري | طالب علم بيانات وذكاء اصطناعي</title>
@@ -57,54 +58,52 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts (Tajawal) -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Required Libraries (Three.js Only - No GSAP/Animation Libs) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
     <style>
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #0f172a; /* Slate 900 */
+            font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #060913;
             overflow-x: hidden;
-            color: #fff;
+            color: #f8fafc;
         }
+
+        h1, h2, h3, .font-display { font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif; }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 7px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f172a;
+            background: #060913;
         }
         ::-webkit-scrollbar-thumb {
-            background: #38bdf8;
-            border-radius: 4px;
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22d3ee;
         }
 
-        /* Glassmorphism Utilities */
         .glass {
-            background: rgba(30, 41, 59, 0.85); 
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #111113;
+            border: 1px solid #27272a;
         }
-        
+
         .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: #111113;
+            border: 1px solid #27272a;
+            transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
             transform: translateY(-2px);
-            border-color: #38bdf8;
-            box-shadow: 0 4px 20px -5px rgba(56, 189, 248, 0.2);
         }
 
         /* Line Clamp */
@@ -116,30 +115,10 @@
             overflow: hidden;
         }
 
-        /* 3D Canvas Container */
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: -1;
-            opacity: 0.5;
-        }
-
-        /* Typography Gradient */
-        .text-gradient {
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Scroll Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(12px);
+            transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -182,37 +161,552 @@
                 opacity: 1;
             }
         }
-    </style>
-</head>
-<body class="antialiased selection:bg-cyan-500 selection:text-white">
 
-    <!-- 3D Background -->
-    <div id="canvas-container"></div>
+        :root {
+            color-scheme: dark;
+            --page-bg: #09090b;
+            --surface: #111113;
+            --surface-raised: #18181b;
+            --line: #27272a;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --accent: #a7b6c6;
+            --accent-strong: #c6d1dc;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--page-bg);
+        }
+
+        body {
+            color: var(--text);
+            background: var(--page-bg);
+            background-image: none;
+            font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .font-mono,
+        code,
+        .pipeline-status,
+        .pipeline-index,
+        .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        ::-webkit-scrollbar-track { background: var(--page-bg); }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .glass,
+        .glass-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        [class*="shadow-"] { box-shadow: none !important; }
+        a, button, input, textarea, .glass-card, .pipeline-screen, .tag-filter-btn {
+            transition-property: transform, opacity !important;
+        }
+        a:hover, button:hover { transform: translateY(-1px); }
+        a:active, button:active { transform: translateY(0) scale(0.98); }
+        .text-white { color: var(--text) !important; }
+        .text-slate-300, .text-slate-400, .text-slate-500 { color: var(--muted) !important; }
+        .border-white\/10, .border-slate-700, .border-slate-600 { border-color: var(--line) !important; }
+        .bg-slate-800, .bg-slate-800\/50, .bg-slate-900\/50, .bg-slate-900\/90 { background-color: var(--surface-raised) !important; }
+        .text-cyan-400, .text-cyan-300 { color: var(--accent) !important; }
+        [class*="text-green-"], [class*="text-emerald-"], [class*="text-yellow-"],
+        [class*="text-orange-"], [class*="text-purple-"], [class*="text-violet-"],
+        [class*="text-blue-"], [class*="text-indigo-"], [class*="text-rose-"],
+        [class*="text-red-"] { color: var(--accent) !important; }
+        [class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-yellow-"],
+        [class*="bg-orange-"], [class*="bg-purple-"], [class*="bg-violet-"],
+        [class*="bg-blue-"], [class*="bg-indigo-"], [class*="bg-rose-"],
+        [class*="bg-red-"] { background-color: var(--surface-raised) !important; }
+        [class*="bg-cyan-"], [class*="bg-sky-"] {
+            background-color: var(--surface-raised) !important;
+        }
+        [class*="border-green-"], [class*="border-emerald-"], [class*="border-yellow-"],
+        [class*="border-orange-"], [class*="border-purple-"], [class*="border-violet-"],
+        [class*="border-blue-"], [class*="border-indigo-"], [class*="border-rose-"],
+        [class*="border-red-"] { border-color: var(--line) !important; }
+
+        nav a[href="#contact"],
+        #submit-btn {
+            color: #09090b !important;
+            background: var(--accent) !important;
+            border: 1px solid var(--accent) !important;
+            box-shadow: none !important;
+        }
+
+        nav a[href="#contact"]:hover,
+        #submit-btn:hover { background: var(--accent-strong) !important; }
+
+        .glass-card { transition: transform 240ms var(--ease-out); }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: #52525b;
+            background: var(--surface-raised);
+            box-shadow: none;
+        }
+
+        .project-card.reveal.active:hover { transform: translateY(-2px); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        nav.fixed {
+            background: var(--page-bg);
+            border-color: var(--line) !important;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        nav a, nav button, .mobile-link { transition-duration: 180ms; }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .projects-hero {
+            position: relative;
+            padding: 142px 24px 80px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .projects-hero-inner {
+            width: min(100%, 1120px);
+            margin-inline: auto;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--muted);
+            font: 500 13px/1.5 'JetBrains Mono', monospace;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-kicker::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            content: "";
+        }
+
+        .projects-hero h1 {
+            max-width: 900px;
+            margin: 0 auto 18px;
+            color: var(--text);
+            font-size: clamp(2.5rem, 6vw, 5.25rem);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: 0;
+        }
+
+        .headline-mask {
+            display: block;
+            overflow: hidden;
+            padding-block: 0.08em;
+        }
+
+        .headline-mask > span {
+            display: block;
+            animation: headline-reveal 850ms var(--ease-out) both;
+        }
+
+        @keyframes headline-reveal {
+            from { opacity: 0; transform: translateY(105%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .projects-hero-copy {
+            max-width: 610px;
+            margin: 0 auto 44px;
+            color: var(--muted);
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            line-height: 1.8;
+        }
+
+        .pipeline-stage {
+            --stage-delay: 0s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            padding: 15px 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #101012;
+            animation: stage-arrive 9s var(--stage-delay) infinite both;
+        }
+
+        @keyframes stage-arrive {
+            0%, 3% { opacity: 0.48; transform: translateY(5px); }
+            12%, 32% { opacity: 1; transform: translateY(0); }
+            42%, 100% { opacity: 0.58; transform: translateY(0); }
+        }
+
+        .pipeline-stage:nth-child(1) { --stage-delay: 0s; }
+        .pipeline-stage:nth-child(2) { --stage-delay: 1.6s; }
+        .pipeline-stage:nth-child(3) { --stage-delay: 3.2s; }
+
+        .pipeline-stage-mark {
+            display: grid;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid #3f3f46;
+            border-radius: 50%;
+            color: var(--accent);
+            font: 500 13px/1 'JetBrains Mono', monospace;
+        }
+
+        .pipeline-stage h3 {
+            margin: 0;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 500;
+            text-align: start;
+        }
+
+        .pipeline-stage p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: start;
+        }
+
+        .pipeline-status {
+            margin-inline-start: auto;
+            color: var(--muted);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .pipeline-flow {
+            width: 100%;
+            height: 2px;
+            margin-block: 10px;
+            overflow: hidden;
+            background: #27272a;
+        }
+
+        .pipeline-flow span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: flow-progress 9s ease-in-out infinite;
+        }
+
+        @keyframes flow-progress {
+            0%, 4% { transform: scaleX(0); }
+            35%, 75% { transform: scaleX(1); }
+            100% { transform: scaleX(0); }
+        }
+
+        .pipeline-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font: 13px/1.5 'JetBrains Mono', monospace;
+        }
+
+        .pipeline-window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pipeline-window-dots span {
+            width: 7px;
+            height: 7px;
+            border: 1px solid #52525b;
+            border-radius: 50%;
+        }
+
+        .pipeline-window-dots span:first-child { background: var(--accent); border-color: var(--accent); }
+
+        .pipeline-screen {
+            width: min(100%, 900px);
+            margin-inline: auto;
+            overflow: hidden;
+            border: 1px solid #343438;
+            border-radius: 12px;
+            background: #0e0e10;
+            text-align: start;
+            transform: perspective(1200px) rotateX(12deg) scale(0.95);
+            transform-origin: center top;
+            transition: transform 650ms var(--ease-out);
+            will-change: transform;
+        }
+
+        .pipeline-content { padding: clamp(18px, 4vw, 38px); }
+
+        .pipeline-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .pipeline-heading h2 {
+            margin: 0 0 6px;
+            color: var(--text);
+            font-size: clamp(17px, 2vw, 21px);
+            font-weight: 500;
+        }
+
+        .pipeline-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .pipeline-status-pill {
+            flex: 0 0 auto;
+            padding: 6px 10px;
+            border: 1px solid #3f3f46;
+            border-radius: 999px;
+            color: var(--accent-strong);
+            font: 13px/1.4 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+
+        .pipeline-stages { display: grid; grid-template-columns: 1fr; }
+
+        .pipeline-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font: 13px/1.5 'JetBrains Mono', monospace;
+        }
+
+        .project-filters {
+            margin-bottom: 36px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .project-search {
+            color: var(--text) !important;
+            background: #0d0d0f !important;
+            border-color: var(--line) !important;
+            border-radius: 7px !important;
+        }
+
+        .project-search:focus { border-color: var(--accent) !important; }
+        .project-search::placeholder { color: var(--muted); opacity: 1; }
+
+        #mobile-backdrop {
+            background: rgba(9, 9, 11, 0.72);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .tag-filter-btn {
+            min-height: 36px;
+            font-size: 13px;
+            border-color: var(--line) !important;
+            border-radius: 6px !important;
+            color: var(--muted) !important;
+            background: transparent !important;
+        }
+
+        .tag-filter-btn[class*="bg-cyan-500"] {
+            color: #09090b !important;
+            background: var(--accent) !important;
+            border-color: var(--accent) !important;
+        }
+
+        #clear-tag-filters {
+            min-height: 36px;
+            color: var(--muted) !important;
+            background: transparent !important;
+            border-color: var(--line) !important;
+        }
+
+
+        .project-filter-btn {
+            min-height: 40px;
+            color: var(--muted) !important;
+            background: transparent !important;
+            border-color: var(--line) !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
+        }
+
+        .project-filter-btn.active,
+        .project-filter-btn[aria-pressed="true"] {
+            color: var(--page-bg) !important;
+            background: var(--accent) !important;
+            border-color: var(--accent) !important;
+        }
+
+        .project-card {
+            min-height: 245px;
+            border-radius: 9px !important;
+        }
+
+        .project-card [class*="bg-"] {
+            background-color: #202023 !important;
+            color: var(--muted) !important;
+        }
+
+        .project-card [class*="text-green-"],
+        .project-card [class*="text-yellow-"],
+        .project-card [class*="text-orange-"],
+        .project-card [class*="text-purple-"],
+        .project-card [class*="text-violet-"],
+        .project-card [class*="text-blue-"],
+        .project-card [class*="text-cyan-"],
+        .project-card [class*="text-emerald-"] {
+            color: var(--accent) !important;
+        }
+
+        .project-card .text-xs { font-size: 13px; }
+
+        #projects-grid { gap: 18px !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        #contact .glass {
+            border-color: var(--line) !important;
+            border-radius: 10px !important;
+        }
+
+        #mobile-menu {
+            color: var(--text);
+            background: #111113;
+            border-color: var(--line);
+            box-shadow: none;
+        }
+
+        .mobile-link:hover { color: var(--accent) !important; }
+
+        .notification {
+            color: var(--text);
+            background: var(--surface-raised);
+            border: 1px solid var(--line);
+            box-shadow: none;
+        }
+
+        .projects-hero .project-filters { text-align: start; }
+
+        @media (max-width: 767px) {
+            .projects-hero { padding: 116px 18px 58px; }
+            .projects-hero-copy { margin-bottom: 32px; }
+            .pipeline-heading { flex-direction: column; }
+            .pipeline-footer { align-items: flex-start; flex-direction: column; }
+            .project-filters { padding: 16px; }
+            .project-card { min-height: 0; }
+            #projects-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            #projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .pipeline-screen { transform: perspective(1200px) rotateX(0) scale(1); }
+            .pipeline-stage { opacity: 1; transform: none; }
+            .pipeline-flow span { transform: scaleX(1); }
+            .pipeline-stage, .pipeline-flow span, .headline-mask > span { animation: none !important; }
+            .headline-mask > span { opacity: 1; transform: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body class="antialiased">
 
     <!-- Navbar -->
     <nav class="fixed w-full z-50 glass border-b border-white/10">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-code text-cyan-400"></i>
-                <div>Turki<span class="text-cyan-400">Almutairi</span></div>
+            <a href="index.html" class="text-xl font-bold text-white flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center group-hover:border-cyan-400/60 transition-colors">
+                    <i class="fa-solid fa-code text-cyan-400 text-sm"></i>
+                </span>
+                <span class="font-display tracking-tight">Turki<span class="text-cyan-400">Almutairi</span></span>
             </a>
-            <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+            <div class="hidden lg:flex flex-nowrap items-center gap-4 xl:gap-7 whitespace-nowrap text-sm font-medium text-slate-300">
                 <a href="index.html" class="hover:text-cyan-400 transition-colors">الرئيسية</a>
                 <a href="index.html#about" class="hover:text-cyan-400 transition-colors">عني</a>
                 <a href="index.html#skills" class="hover:text-cyan-400 transition-colors">المهارات</a>
-                <a href="#" class="text-cyan-400 transition-colors">المشاريع</a>
+                <a href="#projects" class="text-cyan-400 transition-colors" aria-current="page">المشاريع</a>
                 <!-- Admin Add Project Button (Hidden by default) -->
-                <button id="add-project-nav-btn" class="hidden items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-4 py-2 rounded-full transition-all shadow-lg shadow-green-500/30 text-sm font-medium">
+                <button id="add-project-nav-btn" class="hidden items-center gap-2 bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium">
                     <i class="fa-solid fa-plus"></i>
                     <span>إضافة مشروع</span>
                 </button>
+                <a href="admin.html" id="admin-dashboard-nav-link" class="hidden items-center gap-2 bg-slate-800 text-white px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap hover:bg-slate-700 transition-colors">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>لوحة الإدارة</span>
+                </a>
                 <a href="#contact" class="bg-cyan-500 hover:bg-cyan-600 text-white px-5 py-2 rounded-full transition-all shadow-lg shadow-cyan-500/30">تواصل معي</a>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="التبديل إلى الوضع الفاتح">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path></svg>
+                    <span data-theme-label>فاتح</span>
+                </button>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none z-50 p-2">
-                <i class="fa-solid fa-bars text-2xl"></i>
-            </button>
+            <div class="flex items-center gap-2 lg:hidden">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح" title="التبديل إلى الوضع الفاتح">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path></svg>
+                    <span data-theme-label>فاتح</span>
+                </button>
+                <button id="mobile-menu-btn" class="text-white focus:outline-none z-50 p-2" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fa-solid fa-bars text-2xl" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -227,7 +721,7 @@
                     <span class="text-xl font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-code text-cyan-400"></i> القائمة
                     </span>
-                    <button id="close-menu-btn" class="text-slate-400 hover:text-white transition-colors p-2">
+                    <button id="close-menu-btn" class="text-slate-400 hover:text-white transition-colors p-2" aria-label="إغلاق القائمة">
                         <i class="fa-solid fa-xmark text-2xl"></i>
                     </button>
                 </div>
@@ -252,7 +746,7 @@
                         </div>
                         المهارات
                     </a>
-                    <a href="#" class="flex items-center gap-4 text-lg text-slate-300 hover:text-cyan-400 hover:bg-white/5 p-3 rounded-xl transition-all mobile-link group">
+                    <a href="#projects" class="flex items-center gap-4 text-lg text-slate-300 hover:text-cyan-400 hover:bg-white/5 p-3 rounded-xl transition-all mobile-link group">
                         <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                             <i class="fa-solid fa-briefcase text-sm group-hover:text-cyan-400"></i>
                         </div>
@@ -263,58 +757,113 @@
                 <!-- Footer Action -->
                 <div class="mt-auto pt-6 border-t border-white/10 space-y-3">
                     <!-- Mobile Add Project Button (Hidden by default) -->
-                    <button id="add-project-mobile-btn" class="hidden w-full justify-center items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white py-3 rounded-xl font-bold shadow-lg shadow-green-500/20 transition-all">
+                    <button id="add-project-mobile-btn" class="hidden w-full justify-center items-center gap-2 bg-slate-800 text-white py-3 rounded-lg font-bold">
                         <i class="fa-solid fa-plus"></i> إضافة مشروع
                     </button>
-                    <a href="#contact" class="flex justify-center items-center gap-2 w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white py-3 rounded-xl font-bold shadow-lg shadow-cyan-500/20 transition-all mobile-link">
+                    <a href="admin.html" id="admin-dashboard-mobile-link" class="hidden w-full justify-center items-center gap-2 bg-slate-800 text-white py-3 rounded-lg font-bold hover:bg-slate-700 transition-colors mobile-link">
+                        <i class="fa-solid fa-table-columns"></i> لوحة الإدارة
+                    </a>
+                    <a href="#contact" class="flex justify-center items-center gap-2 w-full bg-slate-800 text-white py-3 rounded-lg font-bold mobile-link">
                         <i class="fa-solid fa-envelope"></i> تواصل معي
                     </a>
                 </div>
             </div>
         </div>
 
-    <!-- Projects Header -->
-    <section class="pt-32 pb-8 relative z-10">
-        <div class="container mx-auto px-6 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">معرض <span class="text-gradient">المشاريع</span></h1>
-            <p class="text-slate-400 max-w-2xl mx-auto mb-8">
-                مجموعة من المشاريع التي قمت بتنفيذها في مجالات علم البيانات، الذكاء الاصطناعي، وتطوير البرمجيات.
-            </p>
-            
-            <!-- Search Bar -->
-            <div class="max-w-xl mx-auto mb-8">
-                <div class="relative">
-                    <input type="text" id="search-input" placeholder="ابحث عن مشروع..." 
-                        class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 pr-14 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors">
-                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+    <main>
+        <section class="projects-hero">
+            <div class="projects-hero-inner">
+                <span class="hero-kicker">DATA SCIENCE / PROJECTS</span>
+                <h1>
+                    <span class="headline-mask"><span>مشاريع علم البيانات</span></span>
+                    <span class="headline-mask"><span>والذكاء الاصطناعي</span></span>
+                </h1>
+                <p class="projects-hero-copy">
+                    أعمال تركي المطيري في تحليل البيانات، تعلم الآلة، وبناء البرمجيات.
+                </p>
+
+                <div class="pipeline-screen" id="pipeline-showcase" role="group" aria-label="معاينة توضيحية لمراحل عمل نموذج علم البيانات">
+                    <div class="pipeline-topbar" dir="ltr">
+                        <span class="pipeline-window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span>MODEL / PIPELINE</span>
+                        <span>LIVE PREVIEW</span>
+                    </div>
+                    <div class="pipeline-content">
+                        <div class="pipeline-heading">
+                            <div>
+                                <h2>تقييم نموذج البيانات</h2>
+                                <p>من تجهيز البيانات إلى التحقق ثم التشغيل</p>
+                            </div>
+                            <span class="pipeline-status-pill">PROCESS FLOW</span>
+                        </div>
+                        <div class="pipeline-stages">
+                            <article class="pipeline-stage">
+                                <span class="pipeline-stage-mark" aria-hidden="true">01</span>
+                                <div>
+                                    <h3>معالجة البيانات</h3>
+                                    <p>تنظيف المدخلات وتجهيز الخصائص</p>
+                                </div>
+                                <span class="pipeline-status">PROCESS</span>
+                            </article>
+                            <div class="pipeline-flow" aria-hidden="true"><span></span></div>
+                            <article class="pipeline-stage">
+                                <span class="pipeline-stage-mark" aria-hidden="true">02</span>
+                                <div>
+                                    <h3>التحقق والمقاييس</h3>
+                                    <p>مراجعة النتائج والتحقق من الأداء</p>
+                                </div>
+                                <span class="pipeline-status">EVALUATE</span>
+                            </article>
+                            <div class="pipeline-flow" aria-hidden="true"><span></span></div>
+                            <article class="pipeline-stage">
+                                <span class="pipeline-stage-mark" aria-hidden="true">03</span>
+                                <div>
+                                    <h3>الجاهزية للإنتاج</h3>
+                                    <p>تجهيز النموذج للنشر والمتابعة</p>
+                                </div>
+                                <span class="pipeline-status">DEPLOY</span>
+                            </article>
+                        </div>
+                        <div class="pipeline-footer">
+                            <span>DATA → MODEL → PRODUCTION</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <!-- Category Filters -->
-            <div class="flex flex-wrap justify-center gap-3 mb-4">
-                <button data-category="all" class="category-btn active px-6 py-2 rounded-full border border-slate-600 bg-cyan-500 text-white font-medium transition-all hover:bg-cyan-600">
-                    <i class="fa-solid fa-th-large ml-2"></i>الكل
-                </button>
-                <button data-category="web" class="category-btn px-6 py-2 rounded-full border border-slate-600 bg-slate-800/50 text-slate-300 font-medium transition-all hover:border-cyan-500 hover:text-cyan-400">
-                    <i class="fa-solid fa-globe ml-2"></i>Web
-                </button>
-                <button data-category="data-science" class="category-btn px-6 py-2 rounded-full border border-slate-600 bg-slate-800/50 text-slate-300 font-medium transition-all hover:border-green-500 hover:text-green-400">
-                    <i class="fa-solid fa-chart-line ml-2"></i>Data Science
-                </button>
-                <button data-category="ml" class="category-btn px-6 py-2 rounded-full border border-slate-600 bg-slate-800/50 text-slate-300 font-medium transition-all hover:border-yellow-500 hover:text-yellow-400">
-                    <i class="fa-solid fa-brain ml-2"></i>ML
-                </button>
-                <button data-category="ai" class="category-btn px-6 py-2 rounded-full border border-slate-600 bg-slate-800/50 text-slate-300 font-medium transition-all hover:border-purple-500 hover:text-purple-400">
-                    <i class="fa-solid fa-robot ml-2"></i>AI
-                </button>
-            </div>
-        </div>
-    </section>
+        </section>
 
     <!-- Projects Grid -->
     <section id="projects" class="pb-20 relative z-10 reveal">
         <div class="container mx-auto px-6">
-            
+            <div class="project-filters">
+                <div class="max-w-xl mx-auto mb-7">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="ابحث عن مشروع أو لغة برمجة..."
+                            aria-label="ابحث عن مشروع أو لغة برمجة"
+                            class="project-search w-full border rounded-2xl px-6 py-4 pr-14 transition-colors">
+                        <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <button data-language="all" aria-pressed="true" class="language-btn project-filter-btn active px-4 py-2 border font-medium transition-all">الكل</button>
+                    <button data-language="Python" aria-pressed="false" class="language-btn project-filter-btn px-4 py-2 border font-medium transition-all">Python</button>
+                    <button data-language="Java" aria-pressed="false" class="language-btn project-filter-btn px-4 py-2 border font-medium transition-all">Java</button>
+                    <button data-language="JavaScript" aria-pressed="false" class="language-btn project-filter-btn px-4 py-2 border font-medium transition-all">JavaScript</button>
+                    <button data-language="SQL" aria-pressed="false" class="language-btn project-filter-btn px-4 py-2 border font-medium transition-all">SQL</button>
+                    <button data-language="C#" aria-pressed="false" class="language-btn project-filter-btn px-4 py-2 border font-medium transition-all">C#</button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <button data-category="all" aria-pressed="true" class="category-btn project-filter-btn active px-4 py-2 border font-medium transition-all">الكل</button>
+                    <button data-category="web" aria-pressed="false" class="category-btn project-filter-btn px-4 py-2 border font-medium transition-all">Web</button>
+                    <button data-category="data-science" aria-pressed="false" class="category-btn project-filter-btn px-4 py-2 border font-medium transition-all">Data Science</button>
+                    <button data-category="ml" aria-pressed="false" class="category-btn project-filter-btn px-4 py-2 border font-medium transition-all">ML</button>
+                    <button data-category="ai" aria-pressed="false" class="category-btn project-filter-btn px-4 py-2 border font-medium transition-all">AI</button>
+                </div>
+                <div id="tag-filters-wrapper" class="mt-4 max-w-4xl mx-auto">
+                    <div class="flex flex-wrap justify-center items-center gap-2" id="tag-filters-container"></div>
+                </div>
+            </div>
+
             <!-- No Results Message -->
             <div id="no-results" class="hidden text-center py-16">
                 <i class="fa-solid fa-search text-6xl text-slate-600 mb-4"></i>
@@ -354,9 +903,11 @@
                 <!-- Project: Real vs AI Generated -->
                 <a href="https://github.com/turki013/Real-vs-AI-Generated" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-real-vs-ai-generated"
                    data-category="data-science" 
                    data-title="Real vs AI Generated"
-                   data-tags="Python Pandas Matplotlib Data Visualization">
+                   data-tags="Python Pandas Matplotlib Data Visualization"
+                   data-language="Python">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-check-double text-2xl text-green-400"></i>
@@ -380,9 +931,11 @@
                 <!-- Project: Electric Car Sales -->
                 <a href="https://github.com/turki013/Electric-car-sales" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-electric-car-sales"
                    data-category="data-science" 
                    data-title="Electric Car Sales"
-                   data-tags="Data Analysis Visualization Python Charts">
+                   data-tags="Data Analysis Visualization Python Charts"
+                   data-language="Python">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-charging-station text-2xl text-green-400"></i>
@@ -405,9 +958,11 @@
                 <!-- Project: Google Stock Analysis -->
                 <a href="https://github.com/turki013/Google-stock-by-year" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-google-stock-analysis"
                    data-category="data-science" 
                    data-title="Google Stock Analysis"
-                   data-tags="Pandas Matplotlib Finance Stock Analysis">
+                   data-tags="Pandas Matplotlib Finance Stock Analysis"
+                   data-language="Python">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-arrow-trend-up text-2xl text-green-400"></i>
@@ -430,9 +985,11 @@
                 <!-- Project: Saudi Schools Analysis -->
                 <a href="https://github.com/turki013/Saudi-Schools-DataAnalysis-2025" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-saudi-schools-analysis"
                    data-category="data-science" 
                    data-title="Saudi Schools Analysis"
-                   data-tags="Dashboard Education Python Data Analysis">
+                   data-tags="Dashboard Education Python Data Analysis"
+                   data-language="Python">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-chart-pie text-2xl text-green-400"></i>
@@ -455,9 +1012,11 @@
                 <!-- Project: Account Manager -->
                 <a href="https://github.com/turki013/Account-Manager" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-account-manager"
                    data-category="data-science" 
                    data-title="Account Manager"
-                   data-tags="Python Tkinter GUI Desktop Application Security">
+                   data-tags="Python Tkinter GUI Desktop Application Security"
+                   data-language="Python">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-lock text-2xl text-green-400"></i>
@@ -480,9 +1039,11 @@
                 <!-- Project: Banking System -->
                 <a href="https://github.com/turki013/Bank-System" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-banking-system"
                    data-category="data-science" 
                    data-title="Banking System"
-                   data-tags="Java OOP Desktop Application Banking">
+                   data-tags="Java OOP Desktop Application Banking"
+                   data-language="Java">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-building-columns text-2xl text-green-400"></i>
@@ -505,9 +1066,11 @@
                 <!-- Project: University Manager -->
                 <a href="https://github.com/turki013/University-System" target="_blank" 
                    class="project-card glass-card rounded-2xl overflow-hidden p-6 block" 
+                   data-project-id="catalog-university-manager"
                    data-category="data-science" 
                    data-title="University Manager"
-                   data-tags="Java Database Management System University">
+                   data-tags="Java Database Management System University"
+                   data-language="Java">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-3 bg-green-500/10 rounded-lg">
                             <i class="fa-solid fa-graduation-cap text-2xl text-green-400"></i>
@@ -577,29 +1140,30 @@
                     </div>
 
                     <!-- Contact Form -->
-                    <form id="contact-form" class="space-y-6">
+                    <form id="contact-form" class="contact-form space-y-6">
                         <div>
-                            <label class="block text-slate-400 mb-2 text-sm">الاسم</label>
-                            <input type="text" id="name" required class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="اسمك الكريم">
+                            <label for="name" class="block text-slate-400 mb-2 text-sm">الاسم</label>
+                            <input type="text" id="name" autocomplete="name" required class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-base focus:outline-none focus:border-cyan-500" placeholder="اسمك الكريم">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-2 text-sm">البريد الإلكتروني</label>
-                            <input type="email" id="email" required class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="example@email.com">
+                            <label for="email" class="block text-slate-400 mb-2 text-sm">البريد الإلكتروني</label>
+                            <input type="email" id="email" autocomplete="email" required class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-base focus:outline-none focus:border-cyan-500" placeholder="example@email.com">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-2 text-sm">الرسالة</label>
-                            <textarea id="message" required rows="4" class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="اكتب رسالتك هنا..."></textarea>
+                            <label for="message" class="block text-slate-400 mb-2 text-sm">الرسالة</label>
+                            <textarea id="message" required rows="4" class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-base focus:outline-none focus:border-cyan-500" placeholder="اكتب رسالتك هنا..."></textarea>
                         </div>
-                        <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-cyan-500/20 transition-all transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                        <button type="submit" id="submit-btn" aria-busy="false" class="contact-submit w-full bg-cyan-500 text-white font-bold py-3 rounded-lg flex justify-center items-center gap-2">
                             <span id="btn-text">إرسال الرسالة</span>
-                            <i id="btn-icon" class="fa-solid fa-paper-plane"></i>
-                            <i id="btn-loader" class="fa-solid fa-circle-notch fa-spin hidden"></i>
+                            <i id="btn-icon" class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                         </button>
+                        <p id="contact-status" class="contact-status text-sm text-slate-500" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="py-6 border-t border-white/10 relative z-10 bg-slate-900/90">
@@ -688,24 +1252,26 @@
                         </div>
 
                         <!-- Tags & Icon Row -->
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-slate-400 mb-1 text-xs">التقنيات (فصل بفاصلة)</label>
-                                <input type="text" id="project-tags" required
-                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
-                                    placeholder="Python, Pandas">
+                                <label class="block text-slate-400 mb-1 text-xs">التقنيات (اضغط Space أو Enter لإضافة تاق)</label>
+                                <div id="project-tags-box" class="w-full min-h-[42px] bg-slate-900/50 border border-slate-700 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 focus-within:border-cyan-500 transition-colors cursor-text">
+                                    <div id="project-tags-chips" class="flex flex-wrap gap-1.5"></div>
+                                    <input type="text" id="project-tags-input"
+                                        class="flex-1 min-w-[90px] bg-transparent text-white text-xs py-1 focus:outline-none placeholder-slate-500"
+                                        placeholder="اكتب واضغط مسافة...">
+                                </div>
+                                <input type="hidden" id="project-tags" value="">
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1 text-xs">الأيقونة</label>
-                                <select id="project-icon" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
-                                    <option value="fa-solid fa-chart-line">📊 رسم بياني</option>
-                                    <option value="fa-solid fa-brain">🧠 دماغ</option>
-                                    <option value="fa-solid fa-robot">🤖 روبوت</option>
-                                    <option value="fa-solid fa-database">💾 قاعدة بيانات</option>
-                                    <option value="fa-solid fa-code">💻 كود</option>
-                                    <option value="fa-solid fa-globe">🌐 ويب</option>
-                                    <option value="fa-solid fa-mobile-screen">📱 موبايل</option>
-                                    <option value="fa-solid fa-lock">🔒 أمان</option>
+                                <label class="block text-slate-400 mb-1 text-xs">لغة البرمجة</label>
+                                <select id="project-language" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                                    <option value="Python">Python</option>
+                                    <option value="Java">Java</option>
+                                    <option value="JavaScript">JavaScript</option>
+                                    <option value="SQL">SQL</option>
+                                    <option value="C#">C#</option>
+                                    <option value="HTML/CSS">HTML/CSS</option>
                                 </select>
                             </div>
                         </div>
@@ -718,10 +1284,10 @@
                                 <div id="image-placeholder">
                                     <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-500 mb-1"></i>
                                     <p class="text-slate-400 text-xs">اضغط أو اسحب صورة هنا</p>
-                                    <p class="text-slate-500 text-[10px] mt-0.5">يتم ضغط الصورة تلقائياً</p>
+                                    <p class="text-slate-500 text-[10px] mt-0.5">يُفضل 16:9 • يتم التحسين تلقائياً</p>
                                 </div>
                                 <div id="image-preview-wrapper" class="hidden relative inline-block">
-                                    <img id="image-preview-img" src="" alt="معاينة الصورة" class="max-h-28 mx-auto rounded-lg border border-white/10">
+                                    <img id="image-preview-img" src="" alt="معاينة الصورة" class="max-h-28 mx-auto rounded-lg object-contain bg-slate-950/80 border border-white/10">
                                     <button type="button" id="clear-add-image" class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-lg" title="إزالة الصورة">
                                         <i class="fa-solid fa-xmark"></i>
                                     </button>
@@ -729,15 +1295,30 @@
                             </div>
                             <input type="url" id="project-image-url"
                                 class="w-full mt-2 bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-cyan-500 transition-colors"
-                                placeholder="أو الصق رابط صورة مباشر (https://...)">
+                                placeholder="أو الصق رابط صورة مباشر (https://...)" dir="ltr">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-400 mb-1 text-xs">الأيقونة</label>
+                            <select id="project-icon" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                                <option value="fa-solid fa-chart-line">رسم بياني</option>
+                                <option value="fa-solid fa-brain">دماغ</option>
+                                <option value="fa-solid fa-robot">روبوت</option>
+                                <option value="fa-solid fa-database">قاعدة بيانات</option>
+                                <option value="fa-solid fa-code">كود</option>
+                                <option value="fa-solid fa-globe">ويب</option>
+                                <option value="fa-solid fa-mobile-screen">موبايل</option>
+                                <option value="fa-solid fa-lock">أمان</option>
+                            </select>
                         </div>
 
                         <!-- Submit Button -->
                         <button type="submit" id="add-project-btn"
-                            class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-3 rounded-lg shadow-lg shadow-green-500/20 transition-all flex justify-center items-center gap-2">
+                            class="w-full bg-slate-800 text-white font-bold py-3 rounded-lg flex justify-center items-center gap-2">
                             <i class="fa-solid fa-plus"></i>
                             <span id="add-btn-text">إضافة المشروع</span>
                         </button>
+                        <p id="current-user-uid-display" class="text-[10px] text-slate-500 text-center font-mono hidden" dir="ltr"></p>
                     </form>
 
                     <!-- Live Preview Column -->
@@ -745,12 +1326,15 @@
                         <label class="block text-slate-400 mb-2 text-xs">معاينة مباشرة</label>
                         <div id="live-preview" class="glass-card rounded-xl p-4 h-full min-h-[300px]">
                             <div class="flex justify-between items-start mb-3">
-                                <div class="p-2 bg-green-500/10 rounded-lg">
+                                <div id="preview-icon-container" class="p-2 bg-green-500/10 rounded-lg">
                                     <i id="preview-icon" class="fa-solid fa-chart-line text-xl text-green-400"></i>
                                 </div>
                                 <span id="preview-badge" class="text-[10px] bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Data Science</span>
                             </div>
-                            <img id="preview-image" src="" alt="" class="hidden w-full h-36 object-cover rounded-lg mb-3">
+                            <div id="preview-image-container" class="hidden relative w-full aspect-video rounded-xl overflow-hidden mb-3 border border-white/10 bg-slate-950/90">
+                                <img id="preview-image-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35 pointer-events-none">
+                                <img id="preview-image" src="" alt="معاينة صورة المشروع" class="relative z-10 w-full h-full object-cover">
+                            </div>
                             <h3 id="preview-title" class="text-lg font-bold mb-2 text-white">عنوان المشروع</h3>
                             <p id="preview-description" class="text-slate-400 text-xs mb-3 line-clamp-3">وصف المشروع سيظهر هنا...</p>
                             <div id="preview-tags" class="flex flex-wrap gap-1">
@@ -838,14 +1422,14 @@
                         <div>
                             <label class="block text-slate-400 mb-1 text-xs">الأيقونة</label>
                             <select id="edit-project-icon" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
-                                <option value="fa-solid fa-chart-line">📊 رسم بياني</option>
-                                <option value="fa-solid fa-brain">🧠 دماغ</option>
-                                <option value="fa-solid fa-robot">🤖 روبوت</option>
-                                <option value="fa-solid fa-database">💾 قاعدة بيانات</option>
-                                <option value="fa-solid fa-code">💻 كود</option>
-                                <option value="fa-solid fa-globe">🌐 ويب</option>
-                                <option value="fa-solid fa-mobile-screen">📱 موبايل</option>
-                                <option value="fa-solid fa-lock">🔒 أمان</option>
+                                <option value="fa-solid fa-chart-line">رسم بياني</option>
+                                <option value="fa-solid fa-brain">دماغ</option>
+                                <option value="fa-solid fa-robot">روبوت</option>
+                                <option value="fa-solid fa-database">قاعدة بيانات</option>
+                                <option value="fa-solid fa-code">كود</option>
+                                <option value="fa-solid fa-globe">ويب</option>
+                                <option value="fa-solid fa-mobile-screen">موبايل</option>
+                                <option value="fa-solid fa-lock">أمان</option>
                             </select>
                         </div>
                     </div>
@@ -888,7 +1472,7 @@
                             إلغاء
                         </button>
                         <button type="submit" id="save-edit-btn"
-                            class="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-2.5 rounded-lg shadow-lg transition-all flex justify-center items-center gap-2 text-sm">
+                            class="flex-1 bg-slate-800 text-white font-bold py-2.5 rounded-lg flex justify-center items-center gap-2 text-sm">
                             <i class="fa-solid fa-check"></i>
                             حفظ التعديلات
                         </button>
@@ -906,8 +1490,9 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, push, onValue, serverTimestamp, update, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
-        // ⚠️ استبدل البيانات التالية ببيانات مشروعك من Firebase Console
+        // استبدل البيانات التالية ببيانات مشروعك من Firebase Console
         const firebaseConfig = {
             apiKey: "AIzaSyBXdwMw9m8S0AGUsYY5wxcyT2lVF-udPMI",
             authDomain: "portfolio-2aca4.firebaseapp.com",
@@ -920,21 +1505,26 @@
         };
 
         // Initialize Firebase
-        let app, db, auth;
+        let app, db, auth, storage;
         window.currentUser = null;
-        
+
         // Make Firebase functions available globally
         window.firebaseRef = null;
         window.firebaseRemove = null;
         window.firebaseGet = null;
         window.firebaseUpdate = null;
         window.firebaseServerTimestamp = null;
-        
+        window.firebaseStorage = null;
+        window.firebaseStorageRef = null;
+        window.firebaseUploadBytes = null;
+        window.firebaseGetDownloadURL = null;
+
         try {
             app = initializeApp(firebaseConfig);
             db = getDatabase(app);
             auth = getAuth(app);
-            
+            storage = getStorage(app);
+
             // Make Firebase functions available globally
             window.firebaseDb = db;
             window.firebaseRef = ref;
@@ -942,14 +1532,25 @@
             window.firebaseGet = get;
             window.firebaseUpdate = update;
             window.firebaseServerTimestamp = serverTimestamp;
+            window.firebaseStorage = storage;
+            window.firebaseStorageRef = storageRef;
+            window.firebaseUploadBytes = uploadBytes;
+            window.firebaseGetDownloadURL = getDownloadURL;
             
             // Auth State Observer
             onAuthStateChanged(auth, (user) => {
                 window.currentUser = user;
                 const addBtn = document.getElementById('add-project-nav-btn');
                 const addBtnMobile = document.getElementById('add-project-mobile-btn');
+                const adminDashboardLink = document.getElementById('admin-dashboard-nav-link');
+                const adminDashboardLinkMobile = document.getElementById('admin-dashboard-mobile-link');
                 
                 if (user) {
+                    const uidDisplay = document.getElementById('current-user-uid-display');
+                    if (uidDisplay) {
+                        uidDisplay.textContent = `UID: ${user.uid}`;
+                        uidDisplay.classList.remove('hidden');
+                    }
                     // Show add project button for logged in users (Desktop)
                     addBtn.classList.remove('hidden');
                     addBtn.classList.add('flex');
@@ -957,6 +1558,11 @@
                     // Show add project button for logged in users (Mobile)
                     addBtnMobile.classList.remove('hidden');
                     addBtnMobile.classList.add('flex');
+
+                    adminDashboardLink.classList.remove('hidden');
+                    adminDashboardLink.classList.add('flex');
+                    adminDashboardLinkMobile.classList.remove('hidden');
+                    adminDashboardLinkMobile.classList.add('flex');
                     
                     // Check if just logged in - show welcome message
                     if (sessionStorage.getItem('justLoggedIn') === 'true') {
@@ -968,6 +1574,10 @@
                     addBtn.classList.remove('flex');
                     addBtnMobile.classList.add('hidden');
                     addBtnMobile.classList.remove('flex');
+                    adminDashboardLink.classList.add('hidden');
+                    adminDashboardLink.classList.remove('flex');
+                    adminDashboardLinkMobile.classList.add('hidden');
+                    adminDashboardLinkMobile.classList.remove('flex');
                 }
             });
             
@@ -980,7 +1590,7 @@
         // ------------------------------------------------
         // Image Compression Helper (Client-Side -> Base64)
         // ------------------------------------------------
-        window.compressImageToDataUrl = function(file, maxWidth = 800, maxHeight = 600, quality = 0.78) {
+        window.compressImageToDataUrl = function(file, maxWidth = 1280, maxHeight = 900, quality = 0.88) {
             return new Promise((resolve, reject) => {
                 if (!file || !file.type.startsWith('image/')) {
                     reject(new Error('يرجى اختيار ملف صورة صالح'));
@@ -1004,10 +1614,13 @@
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
-                        // Re-compress at lower quality if still large (> 400KB base64)
-                        if (dataUrl.length > 400 * 1024) {
-                            dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                        // Re-compress at lower quality if still large (> 650KB base64)
+                        if (dataUrl.length > 650 * 1024) {
+                            dataUrl = canvas.toDataURL('image/webp', 0.72);
                         }
                         resolve(dataUrl);
                     };
@@ -1034,6 +1647,23 @@
         const projectImageUrlInput = document.getElementById('project-image-url');
         let selectedCategory = '';
         let selectedImageDataUrl = '';
+
+        function fitShowcaseImage(imgEl) {
+            if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+            const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+            if (imgEl.naturalWidth < 320 && imgEl.naturalHeight < 320) {
+                // Keep small icons at crisp native size instead of upscaling/pixelating
+                imgEl.classList.remove('w-full', 'h-full', 'object-cover', 'object-top', 'p-2', 'p-3');
+                imgEl.classList.add('max-w-full', 'max-h-full', 'w-auto', 'h-auto', 'm-auto', 'absolute', 'inset-0', 'rounded-2xl', 'shadow-2xl');
+            } else if (ratio >= 1.4) {
+                imgEl.classList.remove('object-contain', 'p-2', 'p-3', 'w-auto', 'h-auto', 'm-auto', 'inset-0');
+                imgEl.classList.add('w-full', 'h-full', 'object-cover', 'object-top');
+            } else {
+                imgEl.classList.remove('object-cover', 'object-top', 'w-auto', 'h-auto', 'm-auto', 'inset-0');
+                imgEl.classList.add('w-full', 'h-full', 'object-contain', 'p-3');
+            }
+        }
+        window.fitShowcaseImage = fitShowcaseImage;
 
         function clearAddImageSelection() {
             selectedImageDataUrl = '';
@@ -1131,6 +1761,7 @@
             document.body.style.overflow = '';
             document.getElementById('add-project-form').reset();
             selectedCategory = '';
+            if (typeof window.clearProjectTags === 'function') window.clearProjectTags();
             clearAddImageSelection();
             document.querySelectorAll('.category-option').forEach(o => {
                 o.classList.remove('selected', 'border-cyan-500', 'bg-cyan-500/10');
@@ -1155,6 +1786,7 @@
             const title = document.getElementById('project-title').value || 'عنوان المشروع';
             const description = document.getElementById('project-description').value || 'وصف المشروع سيظهر هنا...';
             const tags = document.getElementById('project-tags').value || 'Python';
+            const language = document.getElementById('project-language').value || 'Python';
             const icon = document.getElementById('project-icon').value;
             const cat = categoryStyles[selectedCategory] || categoryStyles['data-science'];
 
@@ -1162,31 +1794,106 @@
             document.getElementById('preview-description').textContent = description;
 
             // Update preview image
+            const previewContainer = document.getElementById('preview-image-container');
             const previewImage = document.getElementById('preview-image');
+            const previewBg = document.getElementById('preview-image-bg');
             const imageSrc = selectedImageDataUrl || projectImageUrlInput.value.trim();
-            if (imageSrc) {
-                previewImage.src = imageSrc;
-                previewImage.classList.remove('hidden');
-            } else {
-                previewImage.src = '';
-                previewImage.classList.add('hidden');
+            if (previewContainer && previewImage && previewBg) {
+                if (imageSrc) {
+                    previewImage.onload = () => fitShowcaseImage(previewImage);
+                    previewImage.src = imageSrc;
+                    previewBg.src = imageSrc;
+                    previewContainer.classList.remove('hidden');
+                    document.getElementById('preview-icon-container').classList.add('hidden');
+                } else {
+                    previewImage.src = '';
+                    previewBg.src = '';
+                    previewContainer.classList.add('hidden');
+                    document.getElementById('preview-icon-container').classList.remove('hidden');
+                }
             }
-            
+
             // Update icon
             const previewIcon = document.getElementById('preview-icon');
             previewIcon.className = `${icon} text-xl ${cat.iconColor}`;
             previewIcon.parentElement.className = `p-2 ${cat.bg} rounded-lg`;
 
-            // Update badge
             const previewBadge = document.getElementById('preview-badge');
-            previewBadge.textContent = cat.label;
+            previewBadge.textContent = `${cat.label} • ${language}`;
             previewBadge.className = `text-[10px] ${cat.badgeBg} ${cat.badgeText} px-2 py-1 rounded-full`;
 
-            // Update tags
             const tagsArray = tags.split(',').map(t => t.trim()).filter(t => t);
             document.getElementById('preview-tags').innerHTML = tagsArray.map(tag => 
                 `<span class="text-[10px] bg-slate-700 px-2 py-0.5 rounded">${tag}</span>`
             ).join('');
+        }
+
+        // Tag Chips Input Logic (Space / Enter / Comma)
+        const tagsBox = document.getElementById('project-tags-box');
+        const tagsChipsEl = document.getElementById('project-tags-chips');
+        const tagsTextInput = document.getElementById('project-tags-input');
+        const tagsHiddenInput = document.getElementById('project-tags');
+        let projectTagsList = [];
+
+        function syncProjectTags() {
+            if (tagsHiddenInput) {
+                tagsHiddenInput.value = projectTagsList.join(', ');
+            }
+            if (tagsChipsEl) {
+                tagsChipsEl.innerHTML = projectTagsList.map((tag, idx) => `
+                    <span class="inline-flex items-center gap-1 bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[11px] px-2 py-0.5 rounded-md">
+                        <span>${tag}</span>
+                        <button type="button" data-tag-idx="${idx}" class="remove-tag-chip text-cyan-300 hover:text-white leading-none" aria-label="حذف">×</button>
+                    </span>
+                `).join('');
+            }
+            updateLivePreview();
+        }
+
+        function addProjectTag(raw) {
+            const clean = raw.replace(/,/g, '').trim();
+            if (!clean) return;
+            if (!projectTagsList.some(t => t.toLowerCase() === clean.toLowerCase())) {
+                projectTagsList.push(clean);
+                syncProjectTags();
+            }
+        }
+
+        window.clearProjectTags = function() {
+            projectTagsList = [];
+            if (tagsTextInput) tagsTextInput.value = '';
+            syncProjectTags();
+        };
+
+        if (tagsBox && tagsTextInput) {
+            tagsBox.addEventListener('click', () => tagsTextInput.focus());
+            tagsTextInput.addEventListener('keydown', (e) => {
+                if (e.key === ' ' || e.key === 'Enter' || e.key === ',') {
+                    if (tagsTextInput.value.trim()) {
+                        e.preventDefault();
+                        addProjectTag(tagsTextInput.value);
+                        tagsTextInput.value = '';
+                    } else if (e.key === ' ') {
+                        e.preventDefault();
+                    }
+                } else if (e.key === 'Backspace' && !tagsTextInput.value && projectTagsList.length > 0) {
+                    projectTagsList.pop();
+                    syncProjectTags();
+                }
+            });
+            tagsTextInput.addEventListener('blur', () => {
+                if (tagsTextInput.value.trim()) {
+                    addProjectTag(tagsTextInput.value);
+                    tagsTextInput.value = '';
+                }
+            });
+            tagsChipsEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('.remove-tag-chip');
+                if (!btn) return;
+                const idx = Number(btn.dataset.tagIdx);
+                projectTagsList.splice(idx, 1);
+                syncProjectTags();
+            });
         }
 
         // Bind live preview events
@@ -1194,6 +1901,7 @@
         document.getElementById('project-description').addEventListener('input', updateLivePreview);
         document.getElementById('project-tags').addEventListener('input', updateLivePreview);
         document.getElementById('project-icon').addEventListener('change', updateLivePreview);
+        document.getElementById('project-language').addEventListener('change', updateLivePreview);
 
         // Category Selection
         document.querySelectorAll('.category-option').forEach(option => {
@@ -1225,7 +1933,7 @@
             const btn = document.getElementById('add-project-btn');
             const btnText = document.getElementById('add-btn-text');
             btn.disabled = true;
-            btnText.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin ml-2"></i> جاري الإضافة...';
+            btnText.textContent = 'جارٍ الإضافة...';
 
             try {
                 const imageValue = selectedImageDataUrl || projectImageUrlInput.value.trim() || '';
@@ -1235,11 +1943,13 @@
                     description: document.getElementById('project-description').value,
                     link: document.getElementById('project-link').value,
                     category: selectedCategory,
+                    language: document.getElementById('project-language').value,
                     tags: document.getElementById('project-tags').value,
                     icon: document.getElementById('project-icon').value,
                     image: imageValue,
                     timestamp: serverTimestamp(),
-                    addedBy: window.currentUser.email
+                    addedBy: window.currentUser ? window.currentUser.email : 'admin',
+                    addedByUid: window.currentUser ? window.currentUser.uid : ''
                 });
 
                 closeModal();
@@ -1247,7 +1957,12 @@
 
             } catch (error) {
                 console.error('Error:', error);
-                showNotification('error', 'خطأ!', 'حدث خطأ أثناء إضافة المشروع. تأكد من صلاحيات Firebase.');
+                const isPermDenied = error?.code === 'PERMISSION_DENIED' || (error?.message || '').toLowerCase().includes('permission_denied');
+                if (isPermDenied) {
+                    showNotification('error', 'مرفوض من Firebase', 'تحقق من Realtime Database Rules وتأكد من السماح لحسابك (UID) بالكتابة على /projects.');
+                } else {
+                    showNotification('error', 'خطأ!', 'حدث خطأ أثناء إضافة المشروع.');
+                }
             } finally {
                 btn.disabled = false;
                 btnText.innerHTML = 'إضافة المشروع';
@@ -1277,7 +1992,9 @@
                 };
 
                 snapshot.forEach((child) => {
+                    if (child.key === '_featuredSettings') return;
                     const project = child.val();
+                    if (project.catalogSource === true) return;
                     const projectId = child.key;
                     const cat = categoryColors[project.category] || categoryColors['data-science'];
                     const tags = project.tags.split(',').map(t => t.trim()).filter(t => t);
@@ -1287,6 +2004,7 @@
                     projectCard.dataset.category = project.category;
                     projectCard.dataset.title = project.title;
                     projectCard.dataset.tags = project.tags;
+                    projectCard.dataset.language = project.language || 'Python';
                     projectCard.dataset.id = projectId;
 
                     // Admin buttons (show only when logged in) - visible on mobile, hover on desktop
@@ -1301,18 +2019,32 @@
                         </div>
                     ` : '';
 
+                    const projectVisual = project.image ? `
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-4 border border-white/10 bg-slate-950/90">
+                            <img src="${project.image}" alt="${project.title}" loading="lazy"
+                                onerror="this.closest('div').style.display='none'"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="absolute top-3 right-3 flex items-center gap-2">
+                                <span class="text-xs ${cat.badgeBg} ${cat.badgeText} px-2 py-1 rounded-full">${cat.label}</span>
+                                <span class="text-xs bg-slate-900/80 px-2 py-1 rounded-full text-slate-100">${project.language || 'Python'}</span>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 ${cat.bg} rounded-lg">
+                                <i class="${project.icon} text-2xl ${cat.iconColor}"></i>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs ${cat.badgeBg} ${cat.badgeText} px-2 py-1 rounded-full">${cat.label}</span>
+                                <span class="text-xs bg-slate-700 px-2 py-1 rounded-full text-slate-200">${project.language || 'Python'}</span>
+                            </div>
+                        </div>
+                    `;
+
                     projectCard.innerHTML = `
                         ${adminButtons}
                         <a href="${project.link}" target="_blank" class="block">
-                            <div class="flex justify-between items-start mb-4">
-                                <div class="p-3 ${cat.bg} rounded-lg">
-                                    <i class="${project.icon} text-2xl ${cat.iconColor}"></i>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs ${cat.badgeBg} ${cat.badgeText} px-2 py-1 rounded-full">${cat.label}</span>
-                                </div>
-                            </div>
-                            ${project.image ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'" class="w-full h-36 object-cover rounded-lg mb-4">` : ''}
+                            ${projectVisual}
                             <h3 class="text-xl font-bold mb-2">${project.title}</h3>
                             <p class="text-slate-400 text-sm mb-4 h-16 overflow-hidden">${project.description}</p>
                             <div class="flex flex-wrap gap-2 mt-2">
@@ -1324,7 +2056,10 @@
                     mainGrid.appendChild(projectCard);
                 });
 
-                // Re-apply filter after loading
+                // Re-apply filter and rebuild tag chips after loading
+                if (typeof window.buildTagFilters === 'function') {
+                    window.buildTagFilters();
+                }
                 if (typeof window.filterProjects === 'function') {
                     window.filterProjects();
                 }
@@ -1375,8 +2110,7 @@
         const contactForm = document.getElementById('contact-form');
         const submitBtn = document.getElementById('submit-btn');
         const btnText = document.getElementById('btn-text');
-        const btnIcon = document.getElementById('btn-icon');
-        const btnLoader = document.getElementById('btn-loader');
+        const contactStatus = document.getElementById('contact-status');
 
         if (contactForm) {
             contactForm.addEventListener('submit', async (e) => {
@@ -1384,10 +2118,10 @@
 
                 // UI Loading State
                 submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
                 submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
                 btnText.textContent = 'جاري الإرسال...';
-                btnIcon.classList.add('hidden');
-                btnLoader.classList.remove('hidden');
+                if (contactStatus) contactStatus.textContent = 'جارٍ إرسال رسالتك.';
 
                 // Get Values
                 const name = document.getElementById('name').value;
@@ -1434,10 +2168,10 @@
                 } finally {
                     // Reset UI
                     submitBtn.disabled = false;
+                    submitBtn.setAttribute('aria-busy', 'false');
                     submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
                     btnText.textContent = 'إرسال الرسالة';
-                    btnIcon.classList.remove('hidden');
-                    btnLoader.classList.add('hidden');
+                    if (contactStatus) contactStatus.textContent = '';
                 }
             });
         }
@@ -1464,46 +2198,181 @@
             observer.observe(el);
         });
 
+        const pipelineShowcase = document.getElementById('pipeline-showcase');
+        const reduceMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let showcaseUpdateScheduled = false;
+        const updatePipelineShowcase = () => {
+            showcaseUpdateScheduled = false;
+            if (!pipelineShowcase) return;
+
+            if (reduceMotionPreference.matches) {
+                pipelineShowcase.style.transform = 'perspective(1200px) rotateX(0deg) scale(1)';
+                return;
+            }
+
+            const top = pipelineShowcase.getBoundingClientRect().top;
+            const start = window.innerHeight * 0.85;
+            const end = window.innerHeight * 0.35;
+            const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+            const rotation = 12 * (1 - progress);
+            const scale = 0.95 + (0.05 * progress);
+            pipelineShowcase.style.transform = `perspective(1200px) rotateX(${rotation}deg) scale(${scale})`;
+        };
+        const schedulePipelineShowcaseUpdate = () => {
+            if (showcaseUpdateScheduled) return;
+            showcaseUpdateScheduled = true;
+            window.requestAnimationFrame(updatePipelineShowcase);
+        };
+        if (pipelineShowcase) {
+            updatePipelineShowcase();
+            window.addEventListener('scroll', schedulePipelineShowcaseUpdate, { passive: true });
+            window.addEventListener('resize', schedulePipelineShowcaseUpdate);
+            reduceMotionPreference.addEventListener('change', schedulePipelineShowcaseUpdate);
+        }
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.classList.add('reveal');
+            observer.observe(card);
+        });
+        const projectsGridObserver = new MutationObserver((records) => {
+            records.forEach(record => {
+                record.addedNodes.forEach(node => {
+                    if (node.nodeType !== Node.ELEMENT_NODE) return;
+                    const cards = node.matches('.project-card')
+                        ? [node]
+                        : node.querySelectorAll('.project-card');
+                    cards.forEach(card => {
+                        card.classList.add('reveal');
+                        observer.observe(card);
+                    });
+                });
+            });
+        });
+        projectsGridObserver.observe(document.getElementById('projects-grid'), { childList: true });
+
         // ------------------------------------------------
         // Projects Filter & Search Logic
         // ------------------------------------------------
         const searchInput = document.getElementById('search-input');
         const categoryBtns = document.querySelectorAll('.category-btn');
+        const languageBtns = document.querySelectorAll('.language-btn');
         const noResults = document.getElementById('no-results');
         const projectsGrid = document.getElementById('projects-grid');
-        
-        let currentCategory = 'all';
 
-        // Category Filter
+        let currentCategory = 'all';
+        let currentLanguage = 'all';
+        let selectedFilterTags = new Set();
+
+        function buildTagFilters() {
+            const container = document.getElementById('tag-filters-container');
+            if (!container) return;
+
+            const tagCounts = new Map();
+            document.querySelectorAll('.project-card').forEach(card => {
+                const raw = (card.dataset.tags || '').trim();
+                if (!raw) return;
+                const parts = raw.includes(',')
+                    ? raw.split(',').map(t => t.trim())
+                    : raw.split(/\s+/).map(t => t.trim());
+                parts.filter(Boolean).forEach(tag => {
+                    const key = tag.toLowerCase();
+                    if (!tagCounts.has(key)) {
+                        tagCounts.set(key, { label: tag, count: 0 });
+                    }
+                    tagCounts.get(key).count++;
+                });
+            });
+
+            const sortedTags = [...tagCounts.entries()]
+                .sort((a, b) => b[1].count - a[1].count)
+                .slice(0, 14);
+
+            if (sortedTags.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = `<span class="text-xs text-slate-400 ml-1"><i class="fa-solid fa-tags ml-1 text-cyan-400"></i>تصفية بالتاقز:</span>`;
+            html += sortedTags.map(([key, info]) => {
+                const isSelected = selectedFilterTags.has(key);
+                const cls = isSelected
+                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
+                    : 'bg-slate-800/50 text-slate-300 border-slate-700 hover:border-cyan-500/60 hover:text-cyan-300';
+                return `<button type="button" data-tag="${key}" class="tag-filter-btn px-3 py-1 rounded-full border text-xs transition-all ${cls}">${info.label}</button>`;
+            }).join('');
+
+            if (selectedFilterTags.size > 0) {
+                html += `<button type="button" id="clear-tag-filters" class="px-3 py-1 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs transition-all">مسح التاقز ×</button>`;
+            }
+
+            container.innerHTML = html;
+
+            container.querySelectorAll('.tag-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.tag;
+                    if (selectedFilterTags.has(key)) {
+                        selectedFilterTags.delete(key);
+                    } else {
+                        selectedFilterTags.add(key);
+                    }
+                    buildTagFilters();
+                    filterProjects();
+                });
+            });
+
+            const clearBtn = document.getElementById('clear-tag-filters');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    selectedFilterTags.clear();
+                    buildTagFilters();
+                    filterProjects();
+                });
+            }
+        }
+        window.buildTagFilters = buildTagFilters;
+        document.addEventListener('DOMContentLoaded', buildTagFilters);
+
         categoryBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Update active state
                 categoryBtns.forEach(b => {
                     b.classList.remove('active', 'bg-cyan-500', 'text-white');
                     b.classList.add('bg-slate-800/50', 'text-slate-300');
+                    b.setAttribute('aria-pressed', 'false');
                 });
                 btn.classList.add('active', 'bg-cyan-500', 'text-white');
                 btn.classList.remove('bg-slate-800/50', 'text-slate-300');
-                
+                btn.setAttribute('aria-pressed', 'true');
+
                 currentCategory = btn.dataset.category;
                 filterProjects();
             });
         });
 
-        // Search Filter + Easter Egg
+        languageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                languageBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-cyan-500', 'text-white');
+                    b.classList.add('bg-slate-800/50', 'text-slate-300');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active', 'bg-cyan-500', 'text-white');
+                btn.classList.remove('bg-slate-800/50', 'text-slate-300');
+                btn.setAttribute('aria-pressed', 'true');
+
+                currentLanguage = btn.dataset.language;
+                filterProjects();
+            });
+        });
+
         searchInput.addEventListener('input', () => {
             const searchValue = searchInput.value.trim();
-            
-            // Easter Egg: Secret Admin Access
             if (searchValue === 'x-7458') {
                 window.location.href = 'admin.html';
                 return;
             }
-            
             filterProjects();
         });
 
-        // Make filterProjects globally available for Firebase callback
         window.filterProjects = filterProjects;
 
         function filterProjects() {
@@ -1513,60 +2382,46 @@
 
             projectCards.forEach(card => {
                 const cardCategory = card.dataset.category;
-                const cardTitle = card.dataset.title.toLowerCase();
-                const cardTags = card.dataset.tags.toLowerCase();
-                const cardText = card.querySelector('p').textContent.toLowerCase();
+                const cardLanguage = (card.dataset.language || '').toLowerCase();
+                const cardTitle = (card.dataset.title || '').toLowerCase();
+                const cardTags = (card.dataset.tags || '').toLowerCase();
+                const cardText = card.querySelector('p') ? card.querySelector('p').textContent.toLowerCase() : '';
 
-                // Check category match
                 const categoryMatch = currentCategory === 'all' || cardCategory === currentCategory;
-                
-                // Check search match
-                const searchMatch = searchTerm === '' || 
-                    cardTitle.includes(searchTerm) || 
+                const languageMatch = currentLanguage === 'all' || cardLanguage === currentLanguage.toLowerCase();
+                const cardTagTokens = cardTags.includes(',')
+                    ? cardTags.split(',').map(t => t.trim()).filter(Boolean)
+                    : cardTags.split(/\s+/).map(t => t.trim()).filter(Boolean);
+                const tagsMatch = selectedFilterTags.size === 0 ||
+                    [...selectedFilterTags].every(sel => cardTagTokens.includes(sel) || cardTags.includes(sel));
+                const searchMatch = searchTerm === '' ||
+                    cardTitle.includes(searchTerm) ||
                     cardTags.includes(searchTerm) ||
-                    cardText.includes(searchTerm);
+                    cardText.includes(searchTerm) ||
+                    cardLanguage.includes(searchTerm);
 
-                if (categoryMatch && searchMatch) {
+                if (categoryMatch && languageMatch && tagsMatch && searchMatch) {
                     card.style.display = 'block';
                     card.style.opacity = '0';
                     card.style.transform = 'translateY(20px)';
-                    
-                    // Animate in
+
                     setTimeout(() => {
                         card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
                         card.style.opacity = '1';
                         card.style.transform = 'translateY(0)';
                     }, 50);
-                    
+
                     visibleCount++;
                 } else {
                     card.style.display = 'none';
                 }
             });
 
-            // Hide all coming soon messages
             document.getElementById('coming-soon-ai').classList.add('hidden');
             document.getElementById('coming-soon-ml').classList.add('hidden');
             document.getElementById('coming-soon-web').classList.add('hidden');
-            
-            // Check if category has no projects
-            const categoryProjects = document.querySelectorAll(`.project-card[data-category="${currentCategory}"]`);
-            const hasProjectsInCategory = currentCategory === 'all' || categoryProjects.length > 0;
-            
-            // Show coming soon for empty categories
-            if (currentCategory === 'ai' && visibleCount === 0) {
-                document.getElementById('coming-soon-ai').classList.remove('hidden');
-                noResults.classList.add('hidden');
-                projectsGrid.classList.add('hidden');
-            } else if (currentCategory === 'ml' && visibleCount === 0) {
-                document.getElementById('coming-soon-ml').classList.remove('hidden');
-                noResults.classList.add('hidden');
-                projectsGrid.classList.add('hidden');
-            } else if (currentCategory === 'web' && visibleCount === 0) {
-                document.getElementById('coming-soon-web').classList.remove('hidden');
-                noResults.classList.add('hidden');
-                projectsGrid.classList.add('hidden');
-            } else if (visibleCount === 0) {
+
+            if (visibleCount === 0) {
                 noResults.classList.remove('hidden');
                 projectsGrid.classList.add('hidden');
             } else {
@@ -1587,6 +2442,7 @@
         function openMenu() {
             menu.classList.remove('translate-x-full');
             backdrop.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
             // Small delay to allow display:block to apply before opacity transition
             setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
         }
@@ -1594,6 +2450,7 @@
         function closeMenu() {
             menu.classList.add('translate-x-full');
             backdrop.classList.add('opacity-0');
+            btn.setAttribute('aria-expanded', 'false');
             setTimeout(() => backdrop.classList.add('hidden'), 300);
         }
 
@@ -1604,84 +2461,6 @@
         links.forEach(link => {
             link.addEventListener('click', closeMenu);
         });
-
-        // ------------------------------------------------
-        // Three.js Background Scene (Visuals Only)
-        // ------------------------------------------------
-        const canvasContainer = document.getElementById('canvas-container');
-        
-        if (typeof THREE !== 'undefined') {
-            const scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x0f172a, 0.002);
-
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 50;
-
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
-            canvasContainer.appendChild(renderer.domElement);
-
-            // Particles
-            const particlesGeometry = new THREE.BufferGeometry();
-            const particlesCount = 600; 
-            const posArray = new Float32Array(particlesCount * 3);
-            
-            for(let i = 0; i < particlesCount * 3; i++) {
-                posArray[i] = (Math.random() - 0.5) * 150; 
-            }
-            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-            const material = new THREE.PointsMaterial({ size: 0.3, color: 0x38bdf8, transparent: true, opacity: 0.6 });
-            const particlesMesh = new THREE.Points(particlesGeometry, material);
-            scene.add(particlesMesh);
-
-            // Secondary Particles
-            const particlesGeometry2 = new THREE.BufferGeometry();
-            const posArray2 = new Float32Array(particlesCount * 3);
-            for(let i = 0; i < particlesCount * 3; i++) {
-                posArray2[i] = (Math.random() - 0.5) * 120; 
-            }
-            particlesGeometry2.setAttribute('position', new THREE.BufferAttribute(posArray2, 3));
-            const material2 = new THREE.PointsMaterial({ size: 0.2, color: 0x818cf8, transparent: true, opacity: 0.4 });
-            const particlesMesh2 = new THREE.Points(particlesGeometry2, material2);
-            scene.add(particlesMesh2);
-
-            // Mouse Interaction
-            let mouseX = 0;
-            let mouseY = 0;
-            document.addEventListener('mousemove', (event) => {
-                mouseX = event.clientX;
-                mouseY = event.clientY;
-            });
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-
-            const clock = new THREE.Clock();
-
-            const tick = () => {
-                const elapsedTime = clock.getElapsedTime();
-                
-                // Slower, smoother background movement
-                particlesMesh.rotation.y = elapsedTime * 0.03;
-                particlesMesh2.rotation.y = elapsedTime * 0.02 + 1;
-
-                // Slight parallax
-                const targetX = (mouseX / window.innerWidth) * 2 - 1;
-                const targetY = -(mouseY / window.innerHeight) * 2 + 1;
-                
-                camera.position.x += (targetX * 1 - camera.position.x) * 0.05;
-                camera.position.y += (targetY * 1 - camera.position.y) * 0.05;
-                camera.lookAt(scene.position);
-
-                renderer.render(scene, camera);
-                window.requestAnimationFrame(tick);
-            }
-            tick();
-        }
 
         // ------------------------------------------------
         // Edit & Delete Project Functions
@@ -1901,7 +2680,7 @@
 
             const btn = document.getElementById('save-edit-btn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري الحفظ...';
+            btn.innerHTML = 'جارٍ الحفظ...';
 
             try {
                 const projectId = document.getElementById('edit-project-id').value;
