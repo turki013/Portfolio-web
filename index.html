@@ -697,7 +697,7 @@
             </div>
 
             <!-- Open Source Contributions Grid (يُملأ تلقائياً من مساهماتك الحقيقية على GitHub أو من مصفوفة manualContributions) -->
-            <div id="opensource-grid" class="grid md:grid-cols-3 gap-6">
+            <div id="opensource-grid" class="grid md:grid-cols-2 gap-6">
                 <div class="col-span-full studio-card rounded-2xl p-8 text-center text-slate-400 text-sm">
                     <i class="fa-solid fa-code-branch text-cyan-400 text-xl mb-2 block" aria-hidden="true"></i>
                     جاري جلب مساهماتك الحقيقية من GitHub...
@@ -1127,22 +1127,45 @@
                     return;
                 }
 
-                grid.innerHTML = items.map(item => `
-                    <a href="${item.url}" target="_blank" rel="noopener" class="studio-card rounded-2xl p-6 flex flex-col justify-between group">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">${item.badge}</span>
-                                <i class="fa-solid fa-arrow-up-left-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+                const escapeHtml = value => String(value ?? '')
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+                const groups = new Map();
+                items.forEach(item => {
+                    const key = String(item.repo || '').trim().toLowerCase();
+                    if (!groups.has(key)) groups.set(key, { repo: item.repo, items: [] });
+                    groups.get(key).items.push(item);
+                });
+                const orderedGroups = [...groups.values()].sort((a, b) => {
+                    const merged = group => group.items.filter(item => item.badge === 'Merged PR').length;
+                    const latest = group => Math.max(...group.items.map(item => item.timestamp || 0));
+                    return merged(b) - merged(a) || b.items.length - a.items.length || latest(b) - latest(a);
+                });
+
+                grid.innerHTML = orderedGroups.map(group => `
+                    <article class="studio-card rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.07]">
+                            <div class="min-w-0">
+                                <p class="font-mono-code text-sm font-bold text-cyan-300 truncate" dir="ltr">${escapeHtml(group.repo)}</p>
+                                <p class="text-[11px] text-slate-400 mt-1">${group.items.length} ${group.items.length === 1 ? 'مساهمة' : 'مساهمات'}</p>
                             </div>
-                            <p class="font-mono-code text-xs text-cyan-300 mb-1.5" dir="ltr">${item.repo}</p>
-                            <h3 class="text-base font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">${item.title}</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed mb-4">${item.description}</p>
+                            <i class="fa-brands fa-github text-2xl text-slate-500 shrink-0" aria-hidden="true"></i>
                         </div>
-                        <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs text-slate-400">
-                            <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-code-merge ml-1"></i>${item.impact || 'مساهمة مفتوحة المصدر'}</span>
-                            <span class="font-mono-code">PR</span>
+                        <div class="space-y-3">
+                            ${group.items.map(item => `
+                                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="block rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 group hover:border-cyan-500/30 transition-colors">
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">${escapeHtml(item.badge)}</span>
+                                        <i class="fa-solid fa-arrow-up-left-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+                                    </div>
+                                    <h3 class="text-sm font-bold text-white mb-1.5 group-hover:text-cyan-300 transition-colors" dir="ltr">${escapeHtml(item.title)}</h3>
+                                    <p class="text-slate-400 text-xs leading-relaxed mb-3">${escapeHtml(item.description)}</p>
+                                    <span class="text-emerald-400 text-xs font-semibold"><i class="fa-solid fa-code-merge ml-1"></i>${escapeHtml(item.impact || 'مساهمة مفتوحة المصدر')}</span>
+                                </a>
+                            `).join('')}
                         </div>
-                    </a>
+                    </article>
                 `).join('');
             };
 
