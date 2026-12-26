@@ -1146,16 +1146,42 @@
                 `).join('');
             };
 
-            if (window.portfolioDb && window.portfolioRef && window.portfolioOnValue) {
+            // The Firebase module script is deferred, so it runs after this
+            // classic script and window.portfolioDb is not set yet on first
+            // call. Wait briefly for it before falling back to the manual list.
+            const firebaseReady = await new Promise((resolve) => {
+                const isReady = () => Boolean(window.portfolioDb && window.portfolioRef && window.portfolioOnValue);
+                if (isReady()) {
+                    resolve(true);
+                    return;
+                }
+                const startedAt = Date.now();
+                const timer = setInterval(() => {
+                    if (isReady()) {
+                        clearInterval(timer);
+                        resolve(true);
+                    } else if (Date.now() - startedAt >= 10000) {
+                        clearInterval(timer);
+                        resolve(false);
+                    }
+                }, 100);
+            });
+
+            if (firebaseReady) {
                 window.portfolioOnValue(window.portfolioRef(window.portfolioDb, 'contributions'), (snapshot) => {
                     if (snapshot.exists()) {
                         const list = [];
-                        snapshot.forEach(c => list.push(c.val()));
+                        // Block body: DataSnapshot.forEach cancels iteration
+                        // when the callback returns a truthy value, and push()
+                        // returns the new array length.
+                        snapshot.forEach(c => { list.push(c.val()); });
                         list.reverse();
                         renderCards(list);
                     } else {
                         renderCards(manualContributions);
                     }
+                }, () => {
+                    renderCards(manualContributions);
                 });
             } else {
                 renderCards(manualContributions);
