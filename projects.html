@@ -1972,6 +1972,60 @@
         // ------------------------------------------------
         // Load Projects from Firebase
         // ------------------------------------------------
+        const defaultProjectOrder = [
+            'SeniorDS',
+            'Saudi Gov RAG',
+            'Saudi Tech Career & Skill-Gap Platform',
+            'House Price Predictor',
+            'LearnPlay',
+            'Subject Search',
+            'Cyber Defense Digital Twin',
+            'NostrX',
+            'Saudi Schools Analysis',
+            'Real vs AI Generated',
+            'Student Grades - Exploratory Data Analysis',
+            'E-Commerce Sales Insights',
+            'SEU Planner',
+            'GPA SEU',
+            'Account Manager',
+            'Electric Car Sales',
+            'Google Stock Analysis',
+            'Banking System',
+            'University Manager'
+        ];
+
+        function normalizeProjectTitle(value) {
+            return String(value || '').toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        const defaultProjectOrderIndex = new Map(
+            defaultProjectOrder.map((title, index) => [normalizeProjectTitle(title), index])
+        );
+
+        function galleryOrderKey(project) {
+            if (Number.isFinite(project.displayOrder)) return project.displayOrder;
+            const defaultIndex = defaultProjectOrderIndex.get(normalizeProjectTitle(project.title));
+            return defaultIndex === undefined ? 2000 : 1000 + defaultIndex;
+        }
+
+        function compareGalleryProjects(a, b) {
+            return galleryOrderKey(a) - galleryOrderKey(b)
+                || (b.timestamp || 0) - (a.timestamp || 0)
+                || String(a.title || '').localeCompare(String(b.title || ''));
+        }
+
+        function sortProjectCards(mainGrid, orderById, timestampById) {
+            const cards = Array.from(mainGrid.querySelectorAll(':scope > .project-card'));
+            const asProject = card => ({
+                title: card.dataset.title || card.querySelector('h3')?.textContent.trim() || '',
+                displayOrder: orderById.get(card.dataset.projectId || card.dataset.id),
+                timestamp: timestampById.get(card.dataset.projectId || card.dataset.id) || 0
+            });
+            cards
+                .sort((a, b) => compareGalleryProjects(asProject(a), asProject(b)))
+                .forEach(card => mainGrid.appendChild(card));
+        }
+
         function loadFirebaseProjects() {
             const projectsRef = ref(db, 'projects');
             onValue(projectsRef, (snapshot) => {
@@ -1982,7 +2036,13 @@
                 // Remove old firebase projects (keep static ones)
                 mainGrid.querySelectorAll('.firebase-project').forEach(el => el.remove());
 
-                if (!snapshot.exists()) return;
+                if (!snapshot.exists()) {
+                    sortProjectCards(mainGrid, new Map(), new Map());
+                    return;
+                }
+
+                const orderById = new Map();
+                const timestampById = new Map();
 
                 const categoryColors = {
                     'data-science': { bg: 'bg-green-500/10', iconColor: 'text-green-400', badgeBg: 'bg-green-500/20', badgeText: 'text-green-400', label: 'Data Science' },
@@ -1994,6 +2054,8 @@
                 snapshot.forEach((child) => {
                     if (child.key === '_featuredSettings') return;
                     const project = child.val();
+                    if (Number.isFinite(project.displayOrder)) orderById.set(child.key, project.displayOrder);
+                    if (Number.isFinite(project.timestamp)) timestampById.set(child.key, project.timestamp);
                     if (project.catalogSource === true) return;
                     const projectId = child.key;
                     const cat = categoryColors[project.category] || categoryColors['data-science'];
@@ -2006,6 +2068,7 @@
                     projectCard.dataset.tags = project.tags;
                     projectCard.dataset.language = project.language || 'Python';
                     projectCard.dataset.id = projectId;
+                    projectCard.dataset.projectId = projectId;
 
                     // Admin buttons (show only when logged in) - visible on mobile, hover on desktop
                     const adminButtons = window.currentUser ? `
@@ -2055,6 +2118,8 @@
 
                     mainGrid.appendChild(projectCard);
                 });
+
+                sortProjectCards(mainGrid, orderById, timestampById);
 
                 // Re-apply filter and rebuild tag chips after loading
                 if (typeof window.buildTagFilters === 'function') {
